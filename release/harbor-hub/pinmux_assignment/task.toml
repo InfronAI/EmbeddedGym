@@ -1,0 +1,35 @@
+schema_version = "1.4"
+artifacts = [ "/app/submission.py",]
+
+[task]
+name = "infronai/pinmux-assignment"
+version = "1.0.0"
+description = "Assign firmware signal pins under shared voltage, routing costs and reserved-pin constraints."
+keywords = [ "agent-evaluation", "constraint-solving", "embedded-systems", "firmware", "hardware-config", "pinmux", "python", "tooling",]
+[[task.authors]]
+name = "EmbeddedGym"
+
+[metadata]
+category = "tooling"
+difficulty = "hard"
+tags = [ "pinmux", "constraint-solving", "hardware-config",]
+
+[agent]
+user = "agent"
+timeout_sec = 1800
+
+[environment]
+build_timeout_sec = 600
+cpus = 1
+memory_mb = 512
+storage_mb = 4096
+
+[verifier]
+timeout_sec = 120
+environment_mode = "separate"
+
+[verifier.environment]
+cpus = 1
+memory_mb = 512
+storage_mb = 4096
+network_mode = "no-network"

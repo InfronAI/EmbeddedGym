@@ -1,0 +1,35 @@
+schema_version = "1.4"
+artifacts = [ "/app/submission.py",]
+
+[task]
+name = "infronai/tick-watermark"
+version = "1.0.0"
+description = "Decode reordered samples from a wrapping tick counter while preserving stable output order."
+keywords = [ "agent-evaluation", "embedded-systems", "firmware", "python", "timers", "timing", "wraparound",]
+[[task.authors]]
+name = "EmbeddedGym"
+
+[metadata]
+category = "timing"
+difficulty = "medium"
+tags = [ "timers", "wraparound",]
+
+[agent]
+user = "agent"
+timeout_sec = 1200
+
+[environment]
+build_timeout_sec = 600
+cpus = 1
+memory_mb = 512
+storage_mb = 4096
+
+[verifier]
+timeout_sec = 120
+environment_mode = "separate"
+
+[verifier.environment]
+cpus = 1
+memory_mb = 512
+storage_mb = 4096
+network_mode = "no-network"

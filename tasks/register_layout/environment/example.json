@@ -1,0 +1,1 @@
+{"registers":[{"name":"B","offset":8,"width":8,"fields":[["ready",7,1],["mode",1,3]]},{"name":"A","offset":0,"width":32,"fields":[["flag",31,1]]}]}

@@ -1,0 +1,197 @@
+{
+  "dataset_version": "1.0.0",
+  "validation_date": "2026-12-09",
+  "harbor_version": "0.28.0",
+  "environment": "Docker, Linux arm64",
+  "method": "One Oracle and one NOP trial per task. The local Docker bridge was overridden for infrastructure capacity.",
+  "tasks": 20,
+  "functional_cases": 406,
+  "oracle_reward_one": 20,
+  "nop_reward_zero": 20,
+  "model_trials": 0,
+  "results": [
+    {
+      "task_id": "battery_coulomb",
+      "oracle_reward": 1,
+      "nop_reward": 0,
+      "cases": 21,
+      "oracle_cases_passed": 21,
+      "nop_cases_passed": 0
+    },
+    {
+      "task_id": "biquad_q14",
+      "oracle_reward": 1,
+      "nop_reward": 0,
+      "cases": 22,
+      "oracle_cases_passed": 22,
+      "nop_cases_passed": 0
+    },
+    {
+      "task_id": "can_bit_timing",
+      "oracle_reward": 1,
+      "nop_reward": 0,
+      "cases": 21,
+      "oracle_cases_passed": 21,
+      "nop_cases_passed": 0
+    },
+    {
+      "task_id": "dma_ping_pong",
+      "oracle_reward": 1,
+      "nop_reward": 0,
+      "cases": 20,
+      "oracle_cases_passed": 20,
+      "nop_cases_passed": 0
+    },
+    {
+      "task_id": "edf_dispatch",
+      "oracle_reward": 1,
+      "nop_reward": 0,
+      "cases": 20,
+      "oracle_cases_passed": 20,
+      "nop_cases_passed": 7
+    },
+    {
+      "task_id": "epaper_tiles",
+      "oracle_reward": 1,
+      "nop_reward": 0,
+      "cases": 21,
+      "oracle_cases_passed": 21,
+      "nop_cases_passed": 0
+    },
+    {
+      "task_id": "fir_events",
+      "oracle_reward": 1,
+      "nop_reward": 0,
+      "correctness": {
+        "frames": 278,
+        "samples": 35010
+      },
+      "metric": "callgrind_guest_instructions",
+      "min_speedup": 1.5,
+      "workloads": [
+        {
+          "profile": "mixed",
+          "frames": 64,
+          "samples": 8192,
+          "baseline_instructions": 539150,
+          "oracle_instructions": 235046,
+          "oracle_speedup": 2.293806,
+          "nop_speedup": 1.0
+        },
+        {
+          "profile": "dense",
+          "frames": 64,
+          "samples": 16224,
+          "baseline_instructions": 1065246,
+          "oracle_instructions": 456582,
+          "oracle_speedup": 2.333088,
+          "nop_speedup": 1.0
+        }
+      ]
+    },
+    {
+      "task_id": "gpio_debounce",
+      "oracle_reward": 1,
+      "nop_reward": 0,
+      "cases": 22,
+      "oracle_cases_passed": 22,
+      "nop_cases_passed": 0
+    },
+    {
+      "task_id": "i2c_repeated_start",
+      "oracle_reward": 1,
+      "nop_reward": 0,
+      "cases": 20,
+      "oracle_cases_passed": 20,
+      "nop_cases_passed": 0
+    },
+    {
+      "task_id": "irq_accounting",
+      "oracle_reward": 1,
+      "nop_reward": 0,
+      "cases": 21,
+      "oracle_cases_passed": 21,
+      "nop_cases_passed": 0
+    },
+    {
+      "task_id": "journal_recovery",
+      "oracle_reward": 1,
+      "nop_reward": 0,
+      "cases": 23,
+      "oracle_cases_passed": 23,
+      "nop_cases_passed": 0
+    },
+    {
+      "task_id": "led_temporal_dither",
+      "oracle_reward": 1,
+      "nop_reward": 0,
+      "cases": 23,
+      "oracle_cases_passed": 23,
+      "nop_cases_passed": 0
+    },
+    {
+      "task_id": "nor_patch_plan",
+      "oracle_reward": 1,
+      "nop_reward": 0,
+      "cases": 22,
+      "oracle_cases_passed": 22,
+      "nop_cases_passed": 0
+    },
+    {
+      "task_id": "pinmux_assignment",
+      "oracle_reward": 1,
+      "nop_reward": 0,
+      "cases": 21,
+      "oracle_cases_passed": 21,
+      "nop_cases_passed": 0
+    },
+    {
+      "task_id": "register_layout",
+      "oracle_reward": 1,
+      "nop_reward": 0,
+      "cases": 22,
+      "oracle_cases_passed": 22,
+      "nop_cases_passed": 0
+    },
+    {
+      "task_id": "sensor_resampling",
+      "oracle_reward": 1,
+      "nop_reward": 0,
+      "cases": 22,
+      "oracle_cases_passed": 22,
+      "nop_cases_passed": 0
+    },
+    {
+      "task_id": "sleep_coalescing",
+      "oracle_reward": 1,
+      "nop_reward": 0,
+      "cases": 20,
+      "oracle_cases_passed": 20,
+      "nop_cases_passed": 0
+    },
+    {
+      "task_id": "tick_watermark",
+      "oracle_reward": 1,
+      "nop_reward": 0,
+      "cases": 19,
+      "oracle_cases_passed": 19,
+      "nop_cases_passed": 0
+    },
+    {
+      "task_id": "tlv_migration",
+      "oracle_reward": 1,
+      "nop_reward": 0,
+      "cases": 24,
+      "oracle_cases_passed": 24,
+      "nop_cases_passed": 0
+    },
+    {
+      "task_id": "uart_escaped_frames",
+      "oracle_reward": 1,
+      "nop_reward": 0,
+      "cases": 22,
+      "oracle_cases_passed": 22,
+      "nop_cases_passed": 0
+    }
+  ]
+}

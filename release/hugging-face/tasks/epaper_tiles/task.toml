@@ -1,0 +1,32 @@
+schema_version = "1.4"
+artifacts = ["/app/submission.py"]
+
+[task]
+name = "embeddedgym/epaper-tiles"
+version = "1.0.0"
+description = "Produce deterministic window descriptors from two monochrome images."
+
+[metadata]
+category = "display"
+difficulty = "medium"
+tags = ["epaper", "framebuffer", "regions"]
+
+[agent]
+user = "agent"
+timeout_sec = 1200
+
+[environment]
+build_timeout_sec = 600
+cpus = 1
+memory_mb = 512
+storage_mb = 4096
+
+[verifier]
+timeout_sec = 120
+environment_mode = "separate"
+
+[verifier.environment]
+cpus = 1
+memory_mb = 512
+storage_mb = 4096
+network_mode = "no-network"

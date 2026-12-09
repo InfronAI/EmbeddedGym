@@ -1,0 +1,106 @@
+[dataset]
+name = "infronai/embeddedgym-bench"
+version = "1.0.0"
+description = "Containerized embedded systems tasks for coding-agent evaluation."
+keywords = [ "embedded-systems", "firmware", "agent-evaluation",]
+[[dataset.authors]]
+name = "EmbeddedGym"
+
+
+[[tasks]]
+name = "infronai/battery-coulomb"
+digest = "sha256:b57247a63768316f1a41e5ef59fbd10271a595378b8f8ca4cf8a2e944cfe08b3"
+
+[[tasks]]
+name = "infronai/biquad-q14"
+digest = "sha256:a72c835a0e6faaf5cd9bbe3d71b5a78b75ac1378cb713b689e51d2fe8eedc1dd"
+
+[[tasks]]
+name = "infronai/can-bit-timing"
+digest = "sha256:43fb57f48d1107a527c8f6bd3309aef76324f95fc4af6e088cb5adf151f51ebb"
+
+[[tasks]]
+name = "infronai/dma-ping-pong"
+digest = "sha256:082afa0342e23a825d1a6bf561f0be80804bbff60605f1a8593ba84c4c0c6f3b"
+
+[[tasks]]
+name = "infronai/edf-dispatch"
+digest = "sha256:31ea6d085ec4a2d67acf1f246506e154bed9f07e74c5ce7142c148c5c40af525"
+
+[[tasks]]
+name = "infronai/epaper-tiles"
+digest = "sha256:6bea3ca122ee57d60b79d2a1762893b1a720638e500c08ed5867675297258230"
+
+[[tasks]]
+name = "infronai/fir-events-linux"
+digest = "sha256:71609a745045b5bdbc1dc1ba3ef1d86e6e3ce9ef294310d8cdfa09ec7d9b6cd2"
+
+[[tasks]]
+name = "infronai/gpio-debounce"
+digest = "sha256:bc73cb4e632175749872ffc14029dc11c0c444490c5f6dcdbef52b9c90194b5d"
+
+[[tasks]]
+name = "infronai/i2c-repeated-start"
+digest = "sha256:08e3efe52d57025487868d73722ac8c11e636c442c8c85e83626c46117ffd9d4"
+
+[[tasks]]
+name = "infronai/irq-accounting"
+digest = "sha256:c839cdf8d354d74fa05d04a0f5cdd65e46353924981771ad6513594e40ca918e"
+
+[[tasks]]
+name = "infronai/journal-recovery"
+digest = "sha256:a4f68f39f4bdf567474aba01ff143c03785e053485268fa93f4114ca9e7039d6"
+
+[[tasks]]
+name = "infronai/led-temporal-dither"
+digest = "sha256:658cac4af0b9668853ed5b5a1ebd5cb8caea5382e5c7c1cd27540b3cab263f0f"
+
+[[tasks]]
+name = "infronai/nor-patch-plan"
+digest = "sha256:47dea9131fe2974204603dabd9524eec66a992ec70952e74594bcae9fe3dc9a6"
+
+[[tasks]]
+name = "infronai/pinmux-assignment"
+digest = "sha256:3695f5d49368da343c74e449267aa27f5bee4bd93d7c068cd409de4f840341ac"
+
+[[tasks]]
+name = "infronai/register-layout"
+digest = "sha256:f2718b4497f2ba0a71989fd43cbad04d160894a47c270e9d8be8697e578fcdde"
+
+[[tasks]]
+name = "infronai/sensor-resampling"
+digest = "sha256:1b5556d6be8e54c5e24f17457447d4f6264c4ac5098a5ae4a9b619468df8701a"
+
+[[tasks]]
+name = "infronai/sleep-coalescing"
+digest = "sha256:710bd40415b0b4e781bb6f502b9ffc9f897be3b1cc52a175a5a738ebdc8a695e"
+
+[[tasks]]
+name = "infronai/tick-watermark"
+digest = "sha256:f213e94f2b3af9f6efcd0fa394be69bf6b09f2aa77e41135017d342c00c4335e"
+
+[[tasks]]
+name = "infronai/tlv-migration"
+digest = "sha256:eabfc2f1082e7e8915af2ac58251e8c6f6d00975eda68abeaec5102187f4dba4"
+
+[[tasks]]
+name = "infronai/uart-escaped-frames"
+digest = "sha256:30c336437d47c2808e2660c55eac1ee799ae20d384d9a6405d0e9d3d97a7be89"
+
+
+[[files]]
+path = "COMMUNITY.md"
+digest = "sha256:ff5de47281db5b877ff79907ecc3e9cadfdb64cdbb8905f39bb9454cd27648a2"
+
+[[files]]
+path = "LICENSE"
+digest = "sha256:34dc8f37717bef3cdef57eb11b4e48c4eff249f5cabad8bf440d56128dd18c3a"
+
+[[files]]
+path = "README.md"
+digest = "sha256:aa759f2ad93bc246378cc2984c4b07106b33c81354b90beb74ab0db7cb84ce68"
+
+[[files]]
+path = "validation.json"
+digest = "sha256:c2d58a784bfc163367ebcc8c0d1b49ef788dfded21919b1951c2ed4514ae9082"
+

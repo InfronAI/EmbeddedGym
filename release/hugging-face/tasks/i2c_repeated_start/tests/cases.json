@@ -1,0 +1,975 @@
+{
+  "task": "i2c_repeated_start",
+  "kind": "py",
+  "cases": [
+    {
+      "label": "orphan-and-empty",
+      "stdin": "{\"events\":[[\"B\",0,0],[\"P\"],[\"S\"],[\"S\"],[\"P\"]]}\n",
+      "expected": {
+        "transactions": [
+          {
+            "start": 2,
+            "stop": 4,
+            "phases": []
+          }
+        ],
+        "errors": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "label": "truncation",
+      "stdin": "{\"events\":[[\"S\"],[\"B\",253,0],[\"B\",1,1]]}\n",
+      "expected": {
+        "transactions": [
+          {
+            "start": 0,
+            "stop": null,
+            "phases": [
+              {
+                "address": 126,
+                "read": 1,
+                "addr_ack": 0,
+                "data": []
+              }
+            ]
+          }
+        ],
+        "errors": [
+          2
+        ]
+      }
+    },
+    {
+      "label": "data-nack",
+      "stdin": "{\"events\":[[\"S\"],[\"B\",0,1],[\"B\",128,0],[\"B\",129,1],[\"P\"]]}\n",
+      "expected": {
+        "transactions": [
+          {
+            "start": 0,
+            "stop": 4,
+            "phases": [
+              {
+                "address": 0,
+                "read": 0,
+                "addr_ack": 1,
+                "data": [
+                  [
+                    128,
+                    0
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "errors": [
+          3
+        ]
+      }
+    },
+    {
+      "label": "varied-01",
+      "stdin": "{\"events\":[[\"S\"],[\"P\"],[\"P\"],[\"P\"],[\"S\"],[\"B\",53,0],[\"B\",182,1],[\"B\",42,1],[\"B\",158,1]]}\n",
+      "expected": {
+        "transactions": [
+          {
+            "start": 0,
+            "stop": 1,
+            "phases": []
+          },
+          {
+            "start": 4,
+            "stop": null,
+            "phases": [
+              {
+                "address": 26,
+                "read": 1,
+                "addr_ack": 0,
+                "data": []
+              }
+            ]
+          }
+        ],
+        "errors": [
+          0,
+          2,
+          3,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "label": "varied-02",
+      "stdin": "{\"events\":[[\"P\"],[\"S\"],[\"B\",11,0],[\"P\"],[\"B\",107,1],[\"P\"],[\"B\",88,1],[\"S\"],[\"P\"],[\"P\"]]}\n",
+      "expected": {
+        "transactions": [
+          {
+            "start": 1,
+            "stop": 3,
+            "phases": [
+              {
+                "address": 5,
+                "read": 1,
+                "addr_ack": 0,
+                "data": []
+              }
+            ]
+          },
+          {
+            "start": 7,
+            "stop": 8,
+            "phases": []
+          }
+        ],
+        "errors": [
+          0,
+          4,
+          5,
+          6,
+          7,
+          9
+        ]
+      }
+    },
+    {
+      "label": "varied-03",
+      "stdin": "{\"events\":[[\"S\"],[\"B\",118,1],[\"P\"],[\"B\",165,1],[\"S\"],[\"S\"],[\"S\"],[\"B\",98,1],[\"B\",156,1],[\"S\"],[\"S\"]]}\n",
+      "expected": {
+        "transactions": [
+          {
+            "start": 0,
+            "stop": 2,
+            "phases": [
+              {
+                "address": 59,
+                "read": 0,
+                "addr_ack": 1,
+                "data": []
+              }
+            ]
+          },
+          {
+            "start": 4,
+            "stop": null,
+            "phases": [
+              {
+                "address": 49,
+                "read": 0,
+                "addr_ack": 1,
+                "data": [
+                  [
+                    156,
+                    1
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "errors": [
+          3,
+          4,
+          5,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "label": "varied-04",
+      "stdin": "{\"events\":[[\"S\"],[\"S\"],[\"B\",213,0],[\"B\",45,0],[\"S\"],[\"B\",239,1],[\"P\"],[\"S\"],[\"P\"],[\"B\",232,1],[\"S\"],[\"S\"]]}\n",
+      "expected": {
+        "transactions": [
+          {
+            "start": 0,
+            "stop": 6,
+            "phases": [
+              {
+                "address": 106,
+                "read": 1,
+                "addr_ack": 0,
+                "data": []
+              },
+              {
+                "address": 119,
+                "read": 1,
+                "addr_ack": 1,
+                "data": []
+              }
+            ]
+          },
+          {
+            "start": 7,
+            "stop": 8,
+            "phases": []
+          },
+          {
+            "start": 10,
+            "stop": null,
+            "phases": []
+          }
+        ],
+        "errors": [
+          0,
+          3,
+          7,
+          9,
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "label": "varied-05",
+      "stdin": "{\"events\":[[\"S\"],[\"B\",55,0],[\"B\",41,1],[\"P\"],[\"S\"],[\"B\",237,1],[\"S\"],[\"B\",252,1],[\"P\"],[\"S\"],[\"B\",232,1],[\"B\",254,1],[\"B\",213,1]]}\n",
+      "expected": {
+        "transactions": [
+          {
+            "start": 0,
+            "stop": 3,
+            "phases": [
+              {
+                "address": 27,
+                "read": 1,
+                "addr_ack": 0,
+                "data": []
+              }
+            ]
+          },
+          {
+            "start": 4,
+            "stop": 8,
+            "phases": [
+              {
+                "address": 118,
+                "read": 1,
+                "addr_ack": 1,
+                "data": []
+              },
+              {
+                "address": 126,
+                "read": 0,
+                "addr_ack": 1,
+                "data": []
+              }
+            ]
+          },
+          {
+            "start": 9,
+            "stop": null,
+            "phases": [
+              {
+                "address": 116,
+                "read": 0,
+                "addr_ack": 1,
+                "data": [
+                  [
+                    254,
+                    1
+                  ],
+                  [
+                    213,
+                    1
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "errors": [
+          2
+        ]
+      }
+    },
+    {
+      "label": "varied-06",
+      "stdin": "{\"events\":[[\"B\",119,1],[\"B\",157,1],[\"B\",65,0],[\"P\"],[\"P\"],[\"S\"],[\"S\"],[\"B\",153,1],[\"S\"],[\"B\",139,1],[\"S\"],[\"B\",164,1],[\"B\",232,1],[\"B\",182,1]]}\n",
+      "expected": {
+        "transactions": [
+          {
+            "start": 5,
+            "stop": null,
+            "phases": [
+              {
+                "address": 76,
+                "read": 1,
+                "addr_ack": 1,
+                "data": []
+              },
+              {
+                "address": 69,
+                "read": 1,
+                "addr_ack": 1,
+                "data": []
+              },
+              {
+                "address": 82,
+                "read": 0,
+                "addr_ack": 1,
+                "data": [
+                  [
+                    232,
+                    1
+                  ],
+                  [
+                    182,
+                    1
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "errors": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "label": "varied-07",
+      "stdin": "{\"events\":[[\"B\",210,1],[\"B\",241,1],[\"B\",201,1],[\"S\"],[\"P\"],[\"B\",241,0],[\"B\",72,1],[\"B\",238,0],[\"P\"],[\"P\"],[\"B\",237,1],[\"B\",126,1],[\"B\",100,1],[\"P\"],[\"P\"]]}\n",
+      "expected": {
+        "transactions": [
+          {
+            "start": 3,
+            "stop": 4,
+            "phases": []
+          }
+        ],
+        "errors": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      }
+    },
+    {
+      "label": "varied-08",
+      "stdin": "{\"events\":[[\"B\",29,1],[\"B\",55,1],[\"P\"],[\"B\",62,0],[\"B\",1,0],[\"B\",125,1],[\"B\",165,0],[\"B\",90,1],[\"S\"],[\"B\",126,1],[\"B\",213,0],[\"P\"],[\"B\",27,1],[\"S\"],[\"B\",4,1],[\"P\"]]}\n",
+      "expected": {
+        "transactions": [
+          {
+            "start": 8,
+            "stop": 11,
+            "phases": [
+              {
+                "address": 63,
+                "read": 0,
+                "addr_ack": 1,
+                "data": [
+                  [
+                    213,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "start": 13,
+            "stop": 15,
+            "phases": [
+              {
+                "address": 2,
+                "read": 0,
+                "addr_ack": 1,
+                "data": []
+              }
+            ]
+          }
+        ],
+        "errors": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          12
+        ]
+      }
+    },
+    {
+      "label": "varied-09",
+      "stdin": "{\"events\":[[\"S\"],[\"B\",148,0],[\"P\"],[\"P\"],[\"S\"],[\"B\",38,0],[\"S\"],[\"S\"],[\"S\"],[\"B\",84,1],[\"B\",110,1],[\"S\"],[\"B\",99,0],[\"B\",189,1],[\"P\"],[\"P\"],[\"P\"]]}\n",
+      "expected": {
+        "transactions": [
+          {
+            "start": 0,
+            "stop": 2,
+            "phases": [
+              {
+                "address": 74,
+                "read": 0,
+                "addr_ack": 0,
+                "data": []
+              }
+            ]
+          },
+          {
+            "start": 4,
+            "stop": 14,
+            "phases": [
+              {
+                "address": 19,
+                "read": 0,
+                "addr_ack": 0,
+                "data": []
+              },
+              {
+                "address": 42,
+                "read": 0,
+                "addr_ack": 1,
+                "data": [
+                  [
+                    110,
+                    1
+                  ]
+                ]
+              },
+              {
+                "address": 49,
+                "read": 1,
+                "addr_ack": 0,
+                "data": []
+              }
+            ]
+          }
+        ],
+        "errors": [
+          3,
+          6,
+          7,
+          13,
+          15,
+          16
+        ]
+      }
+    },
+    {
+      "label": "varied-10",
+      "stdin": "{\"events\":[[\"B\",140,1],[\"P\"],[\"P\"],[\"S\"],[\"B\",141,1],[\"B\",71,1],[\"B\",254,1],[\"P\"],[\"S\"],[\"B\",145,1],[\"B\",36,1],[\"S\"],[\"S\"],[\"B\",137,1],[\"S\"],[\"P\"],[\"B\",82,1],[\"B\",88,1]]}\n",
+      "expected": {
+        "transactions": [
+          {
+            "start": 3,
+            "stop": 7,
+            "phases": [
+              {
+                "address": 70,
+                "read": 1,
+                "addr_ack": 1,
+                "data": [
+                  [
+                    71,
+                    1
+                  ],
+                  [
+                    254,
+                    1
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "start": 8,
+            "stop": 15,
+            "phases": [
+              {
+                "address": 72,
+                "read": 1,
+                "addr_ack": 1,
+                "data": [
+                  [
+                    36,
+                    1
+                  ]
+                ]
+              },
+              {
+                "address": 68,
+                "read": 1,
+                "addr_ack": 1,
+                "data": []
+              }
+            ]
+          }
+        ],
+        "errors": [
+          0,
+          1,
+          2,
+          11,
+          14,
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "label": "varied-11",
+      "stdin": "{\"events\":[[\"B\",135,1],[\"S\"],[\"B\",79,1],[\"P\"],[\"B\",76,1],[\"S\"],[\"S\"],[\"B\",97,1],[\"B\",170,1],[\"B\",35,1],[\"S\"],[\"S\"],[\"S\"],[\"S\"],[\"B\",133,1],[\"P\"],[\"S\"],[\"S\"],[\"B\",202,1]]}\n",
+      "expected": {
+        "transactions": [
+          {
+            "start": 1,
+            "stop": 3,
+            "phases": [
+              {
+                "address": 39,
+                "read": 1,
+                "addr_ack": 1,
+                "data": []
+              }
+            ]
+          },
+          {
+            "start": 5,
+            "stop": 15,
+            "phases": [
+              {
+                "address": 48,
+                "read": 1,
+                "addr_ack": 1,
+                "data": [
+                  [
+                    170,
+                    1
+                  ],
+                  [
+                    35,
+                    1
+                  ]
+                ]
+              },
+              {
+                "address": 66,
+                "read": 1,
+                "addr_ack": 1,
+                "data": []
+              }
+            ]
+          },
+          {
+            "start": 16,
+            "stop": null,
+            "phases": [
+              {
+                "address": 101,
+                "read": 0,
+                "addr_ack": 1,
+                "data": []
+              }
+            ]
+          }
+        ],
+        "errors": [
+          0,
+          4,
+          5,
+          10,
+          11,
+          12,
+          16
+        ]
+      }
+    },
+    {
+      "label": "varied-12",
+      "stdin": "{\"events\":[[\"P\"],[\"S\"],[\"S\"],[\"B\",11,1],[\"S\"],[\"B\",231,1],[\"S\"],[\"B\",199,0],[\"S\"],[\"S\"],[\"S\"],[\"P\"],[\"P\"],[\"B\",25,1],[\"B\",246,1],[\"B\",100,1],[\"B\",171,1],[\"B\",100,0],[\"S\"],[\"B\",148,1]]}\n",
+      "expected": {
+        "transactions": [
+          {
+            "start": 1,
+            "stop": 11,
+            "phases": [
+              {
+                "address": 5,
+                "read": 1,
+                "addr_ack": 1,
+                "data": []
+              },
+              {
+                "address": 115,
+                "read": 1,
+                "addr_ack": 1,
+                "data": []
+              },
+              {
+                "address": 99,
+                "read": 1,
+                "addr_ack": 0,
+                "data": []
+              }
+            ]
+          },
+          {
+            "start": 18,
+            "stop": null,
+            "phases": [
+              {
+                "address": 74,
+                "read": 0,
+                "addr_ack": 1,
+                "data": []
+              }
+            ]
+          }
+        ],
+        "errors": [
+          0,
+          1,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "label": "varied-13",
+      "stdin": "{\"events\":[[\"B\",3,0],[\"P\"],[\"P\"],[\"S\"],[\"B\",7,0],[\"S\"],[\"P\"],[\"B\",110,0],[\"B\",13,1],[\"S\"],[\"S\"],[\"P\"],[\"S\"],[\"B\",210,1],[\"S\"],[\"P\"],[\"S\"],[\"B\",142,1],[\"B\",46,1],[\"P\"],[\"B\",219,1]]}\n",
+      "expected": {
+        "transactions": [
+          {
+            "start": 3,
+            "stop": 6,
+            "phases": [
+              {
+                "address": 3,
+                "read": 1,
+                "addr_ack": 0,
+                "data": []
+              }
+            ]
+          },
+          {
+            "start": 9,
+            "stop": 11,
+            "phases": []
+          },
+          {
+            "start": 12,
+            "stop": 15,
+            "phases": [
+              {
+                "address": 105,
+                "read": 0,
+                "addr_ack": 1,
+                "data": []
+              }
+            ]
+          },
+          {
+            "start": 16,
+            "stop": 19,
+            "phases": [
+              {
+                "address": 71,
+                "read": 0,
+                "addr_ack": 1,
+                "data": [
+                  [
+                    46,
+                    1
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "errors": [
+          0,
+          1,
+          2,
+          5,
+          7,
+          8,
+          9,
+          10,
+          14,
+          20
+        ]
+      }
+    },
+    {
+      "label": "varied-14",
+      "stdin": "{\"events\":[[\"B\",149,0],[\"S\"],[\"S\"],[\"B\",4,1],[\"B\",221,0],[\"B\",29,1],[\"S\"],[\"B\",1,0],[\"S\"],[\"B\",125,0],[\"B\",142,1],[\"P\"],[\"P\"],[\"B\",3,1],[\"S\"],[\"B\",125,1],[\"P\"],[\"S\"],[\"S\"],[\"P\"],[\"S\"],[\"S\"]]}\n",
+      "expected": {
+        "transactions": [
+          {
+            "start": 1,
+            "stop": 11,
+            "phases": [
+              {
+                "address": 2,
+                "read": 0,
+                "addr_ack": 1,
+                "data": [
+                  [
+                    221,
+                    0
+                  ]
+                ]
+              },
+              {
+                "address": 0,
+                "read": 1,
+                "addr_ack": 0,
+                "data": []
+              },
+              {
+                "address": 62,
+                "read": 1,
+                "addr_ack": 0,
+                "data": []
+              }
+            ]
+          },
+          {
+            "start": 14,
+            "stop": 16,
+            "phases": [
+              {
+                "address": 62,
+                "read": 1,
+                "addr_ack": 1,
+                "data": []
+              }
+            ]
+          },
+          {
+            "start": 17,
+            "stop": 19,
+            "phases": []
+          },
+          {
+            "start": 20,
+            "stop": null,
+            "phases": []
+          }
+        ],
+        "errors": [
+          0,
+          1,
+          5,
+          10,
+          12,
+          13,
+          17,
+          18,
+          20,
+          21
+        ]
+      }
+    },
+    {
+      "label": "varied-15",
+      "stdin": "{\"events\":[[\"S\"],[\"P\"],[\"B\",151,1],[\"B\",108,1],[\"B\",109,1],[\"P\"],[\"S\"],[\"B\",15,1],[\"S\"],[\"S\"],[\"B\",248,0],[\"P\"],[\"S\"],[\"S\"],[\"S\"],[\"B\",139,1],[\"P\"],[\"B\",149,1],[\"B\",230,1],[\"B\",101,1],[\"B\",104,1],[\"P\"],[\"B\",66,1]]}\n",
+      "expected": {
+        "transactions": [
+          {
+            "start": 0,
+            "stop": 1,
+            "phases": []
+          },
+          {
+            "start": 6,
+            "stop": 11,
+            "phases": [
+              {
+                "address": 7,
+                "read": 1,
+                "addr_ack": 1,
+                "data": []
+              },
+              {
+                "address": 124,
+                "read": 0,
+                "addr_ack": 0,
+                "data": []
+              }
+            ]
+          },
+          {
+            "start": 12,
+            "stop": 16,
+            "phases": [
+              {
+                "address": 69,
+                "read": 1,
+                "addr_ack": 1,
+                "data": []
+              }
+            ]
+          }
+        ],
+        "errors": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          8,
+          12,
+          13,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ]
+      }
+    },
+    {
+      "label": "varied-16",
+      "stdin": "{\"events\":[[\"B\",195,0],[\"B\",107,1],[\"S\"],[\"B\",33,1],[\"S\"],[\"P\"],[\"S\"],[\"S\"],[\"B\",14,1],[\"P\"],[\"P\"],[\"B\",124,1],[\"S\"],[\"S\"],[\"B\",49,1],[\"S\"],[\"S\"],[\"P\"],[\"P\"],[\"B\",164,0],[\"B\",166,0],[\"P\"],[\"S\"],[\"B\",168,1]]}\n",
+      "expected": {
+        "transactions": [
+          {
+            "start": 2,
+            "stop": 5,
+            "phases": [
+              {
+                "address": 16,
+                "read": 1,
+                "addr_ack": 1,
+                "data": []
+              }
+            ]
+          },
+          {
+            "start": 6,
+            "stop": 9,
+            "phases": [
+              {
+                "address": 7,
+                "read": 0,
+                "addr_ack": 1,
+                "data": []
+              }
+            ]
+          },
+          {
+            "start": 12,
+            "stop": 17,
+            "phases": [
+              {
+                "address": 24,
+                "read": 1,
+                "addr_ack": 1,
+                "data": []
+              }
+            ]
+          },
+          {
+            "start": 22,
+            "stop": null,
+            "phases": [
+              {
+                "address": 84,
+                "read": 0,
+                "addr_ack": 1,
+                "data": []
+              }
+            ]
+          }
+        ],
+        "errors": [
+          0,
+          1,
+          4,
+          6,
+          10,
+          11,
+          12,
+          15,
+          16,
+          18,
+          19,
+          20,
+          21
+        ]
+      }
+    },
+    {
+      "label": "varied-17",
+      "stdin": "{\"events\":[[\"B\",23,1],[\"P\"],[\"P\"],[\"S\"],[\"P\"],[\"P\"],[\"P\"],[\"S\"],[\"P\"],[\"B\",68,1],[\"B\",5,1],[\"B\",6,1],[\"P\"],[\"S\"],[\"P\"],[\"B\",44,1],[\"P\"],[\"B\",13,1],[\"B\",82,1],[\"B\",93,0],[\"P\"],[\"B\",27,1],[\"P\"],[\"B\",30,1],[\"B\",196,1]]}\n",
+      "expected": {
+        "transactions": [
+          {
+            "start": 3,
+            "stop": 4,
+            "phases": []
+          },
+          {
+            "start": 7,
+            "stop": 8,
+            "phases": []
+          },
+          {
+            "start": 13,
+            "stop": 14,
+            "phases": []
+          }
+        ],
+        "errors": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ]
+      }
+    }
+  ]
+}

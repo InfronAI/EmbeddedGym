@@ -1,0 +1,116 @@
+{
+  "task": "uart_escaped_frames",
+  "kind": "c",
+  "cases": [
+    {
+      "label": "dangling-escape-resync",
+      "stdin": "7e 7d 7e 01 00 15 7e\n",
+      "expected": "00\nbad 1"
+    },
+    {
+      "label": "unterminated-frame",
+      "stdin": "7e 01 10 65\n",
+      "expected": "bad 1"
+    },
+    {
+      "label": "overlong-and-checksum",
+      "stdin": "7e 21 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7e 01 ff 00 7e\n",
+      "expected": "bad 2"
+    },
+    {
+      "label": "varied-01",
+      "stdin": "7e 01 f0 00 7e 03 7d 5d 7d 5d 00 87 7e 09 01 01 00 c2 7d 5d 4c 00 01 7d 5d fb 7e\n",
+      "expected": "7d7d00\n010100c27d4c00017d\nbad 1"
+    },
+    {
+      "label": "varied-02",
+      "stdin": "7e 01 f0 00 7e 07 01 00 00 7d 5d ad 01 00 a6 7e 01 00 15 7e 01 f0 00 7e\n",
+      "expected": "0100007dad0100\n00\nbad 2"
+    },
+    {
+      "label": "varied-03",
+      "stdin": "7e 03 00 00 7d 5d 4e 7e 05 8c 7d 5e b0 7d 5e 7d 5e 99 7e 08 01 7d 5e 00 00 00 01 7d 5d 7d 5e 9e 7e 03 00 7d 5e d7 65 7e 05 00 e7 7d 5e 7d 5e 00 b4 7e\n",
+      "expected": "00007d\n8c7eb07e7e\n017e000000017d7e\n007ed7\n00e77e7e00\nbad 0"
+    },
+    {
+      "label": "varied-04",
+      "stdin": "7e 01 7d 5e 68 7e 03 7d 5d 01 01 de 7e 08 7d 5e 7d 5e 7d 5d 01 7d 5e 00 7d 5d 65 55 7e 04 00 00 97 7d 5d 71 7e 01 f0 00 7e 07 01 7d 5d 7d 5e 00 01 6a 13 1e 7e\n",
+      "expected": "7e\n7d0101\n7e7e7d017e007d65\n0000977d\n017d7e00016a13\nbad 1"
+    },
+    {
+      "label": "varied-05",
+      "stdin": "7e 07 7d 5d 00 00 01 00 00 7d 5e 65 7e 05 00 01 00 7b 7d 5d da 7e 00 00 7e 01 f0 00 7e 06 00 32 01 00 01 7d 5e 20 7e 01 f0 00 7e 01 f0 00 7e\n",
+      "expected": "7d00000100007e\n0001007b7d\n-\n00320100017e\nbad 3"
+    },
+    {
+      "label": "varied-06",
+      "stdin": "7e 01 f0 00 7e 03 7d 5e 7d 5e 01 02 7e 01 f0 00 7e 01 f0 00 7e 03 00 7d 5d 7d 5e 0c 7e 03 00 7d 5d 85 e3 7e 02 7d 5e 01 a5 7e 05 f8 01 01 01 7d 5e 88 7e\n",
+      "expected": "7e7e01\n007d7e\n007d85\n7e01\nf80101017e\nbad 3"
+    },
+    {
+      "label": "varied-07",
+      "stdin": "7e 05 75 01 01 7d 5d 3c 7c 7e 00 00 7e 01 f0 00 7e 05 00 7d 5d 7d 5e 7d 5d 7d 5e 3c 7e 05 7d 5e 7d 5e 7d 5d 7d 5e 01 32 7e 01 f0 00 7e 00 00 7e 01 f0 00 7e 08 7d 5d 7d 5d 7d 5e 01 7d 5d 01 b1 01 06 7e\n",
+      "expected": "7501017d3c\n-\n007d7e7d7e\n7e7e7d7e01\n-\n7d7d7e017d01b101\nbad 3"
+    },
+    {
+      "label": "varied-08",
+      "stdin": "7e 08 00 00 7d 5e 7d 5d 7d 5d 00 7d 5d 01 41 7e 07 7b 7d 5e 01 00 3a 08 7d 5e 79 7e 00 00 7e 01 f0 00 7e 03 7d 5e 00 68 6e 7e 08 7d 5d 00 00 01 7d 5e 7d 5e 01 7d 5e 34 7e 01 b6 1e 7e 05 3a 7d 5d 00 7d 5e 01 b9 7e 06 7d 5e 7d 5e 7d 5d 01 7d 5e 01 be 7e 02 7d 5d 00 9d 7e\n",
+      "expected": "00007e7d7d007d01\n7b7e01003a087e\n-\n7e0068\n7d0000017e7e017e\nb6\n3a7d007e01\n7e7e7d017e01\n7d00\nbad 1"
+    },
+    {
+      "label": "varied-09",
+      "stdin": "7e 01 f0 00 7e 08 7d 5e 7d 5e 7d 5e 7d 5e 00 7d 5d 01 08 da 7e 08 f4 2e 01 7d 5e 01 7d 5d 00 00 35 7e 03 7d 5e ff 08 9e 7e 07 7d 5e 7d 5d 00 7d 5e 7d 5d 7d 5d 00 32 7e 01 f0 00 7e 01 f0 00 7e 01 f0 00 7e 03 01 7d 5d 00 1a 7e 09 00 7d 5d 01 7d 5d 8a 01 87 00 7d 5d 98 7e 06 7d 5e 7d 5e 7d 5e 01 7d 5e 7d 5e fe 7e\n",
+      "expected": "7e7e7e7e007d0108\nf42e017e017d0000\n7eff08\n7e7d007e7d7d00\n017d00\n007d017d8a0187007d\n7e7e7e017e7e\nbad 4"
+    },
+    {
+      "label": "varied-10",
+      "stdin": "7e 01 01 12 7e 08 7d 5d 01 01 7d 5e 01 00 7d 5d 7d 5d 90 7e 05 00 7d 5e 01 00 87 8c 7e 01 f0 00 7e 08 8f 01 12 00 ca 01 7d 5e 7d 5d d1 7e 07 00 de 00 4a 7d 5d a1 00 38 7e 01 00 15 7e 05 00 01 15 7d 5e 01 8a 7e 07 7d 5e 01 7d 5e 00 7d 5e d9 76 84 7e 04 c0 01 7d 5d 7d 5e 78 7e 07 7d 5d a1 01 01 7d 5e 7d 5d 00 84 7e 09 00 00 48 00 df 00 00 79 00 cc 7e\n",
+      "expected": "01\n7d01017e01007d7d\n007e010087\n8f011200ca017e7d\n00de004a7da100\n00\n0001157e01\n7e017e007ed976\nc0017d7e\n7da101017e7d00\n00004800df00007900\nbad 1"
+    },
+    {
+      "label": "varied-11",
+      "stdin": "7e 03 75 01 5e 15 7e 06 00 05 7d 5e 01 7d 5d 7d 5d 83 7e 01 f0 00 7e 05 7d 5e 01 00 7d 5e 00 23 7e 01 f0 00 7e 01 f0 00 7e 01 f0 00 7e 01 f0 00 7e 03 7d 5e 01 20 84 7e 08 01 00 7d 5e 01 e2 00 ca 7d 5e 80 7e 01 f0 00 7e 01 f0 00 7e 03 00 00 7d 5e 47 7e\n",
+      "expected": "75015e\n00057e017d7d\n7e01007e00\n7e0120\n01007e01e200ca7e\n00007e\nbad 7"
+    },
+    {
+      "label": "varied-12",
+      "stdin": "7e 07 83 00 7d 5e 01 00 ad 34 32 7e 05 01 7d 5e 39 7d 5d 00 89 7e 09 7d 5d 7d 5d 7d 5e 7d 5d 68 00 01 7d 5e 7d 5d 74 7e 06 7d 5e 36 7d 5d 01 7d 5d 7d 5d 23 7e 01 01 12 7e 04 01 01 01 74 ac 7e 01 f0 00 7e 01 01 12 7e 01 01 12 7e 06 3c 7d 5d 7d 5e 01 7d 5e 00 01 7e 01 f0 00 7e 01 f0 00 7e 01 f0 00 7e 03 2b 00 00 95 7e\n",
+      "expected": "83007e0100ad34\n017e397d00\n7d7d7e7d6800017e7d\n7e367d017d7d\n01\n01010174\n01\n01\n3c7d7e017e00\n2b0000\nbad 4"
+    },
+    {
+      "label": "varied-13",
+      "stdin": "7e 08 7d 5d 01 01 7d 5d 01 01 00 7d 5e 1f 7e 06 01 7d 5e 00 01 00 01 45 7e 01 01 12 7e 01 7d 5e 68 7e 06 00 7d 5e 7d 5e 01 bb 7d 5d 31 7e 01 f0 00 7e 03 01 11 7d 5d 67 7e 01 f0 00 7e 07 01 01 a7 7d 5e 01 01 7d 5d a9 7e 02 01 7d 5e be 7e 03 00 00 01 3d 7e 01 f0 00 7e 09 b7 00 ac 7d 5e 7d 5e 00 16 7d 5d 01 74 7e 09 00 01 00 7d 5d 00 00 f6 7d 5e a5 34 7e 09 7d 5d 01 7d 5d 01 00 7d 5e 00 00 01 54 7e\n",
+      "expected": "7d01017d0101007e\n017e00010001\n01\n7e\n007e7e01bb7d\n01117d\n0101a77e01017d\n017e\n000001\nb700ac7e7e00167d01\n0001007d0000f67ea5\n7d017d01007e000001\nbad 3"
+    },
+    {
+      "label": "varied-14",
+      "stdin": "7e 08 7d 5d dd 7d 5d 7d 5e 7d 5d 00 00 7d 5e b3 7e 03 7d 5d 75 7d 5e 52 7e 01 f0 00 7e 06 01 00 00 00 00 01 e2 7e 01 f0 00 7e 05 7d 5e 57 01 20 01 1d 7e 06 03 01 83 89 01 01 fd 7e 02 01 7d 5d b7 7e 01 f0 00 7e 04 7d 5d fe 01 01 11 7e 01 f0 00 7e 04 01 7d 5d bf 7d 5e 9e 7e 06 01 4c 00 00 00 00 bb 7e 05 7d 5e d5 00 7d 5e 7d 5d c2 7e 01 00 15 7e 02 7d 5d 7d 5d e9 7e\n",
+      "expected": "7ddd7d7e7d00007e\n7d757e\n010000000001\n7e57012001\n030183890101\n017d\n7dfe0101\n017dbf7e\n014c00000000\n7ed5007e7d\n00\n7d7d\nbad 4"
+    },
+    {
+      "label": "varied-15",
+      "stdin": "7e 01 f0 00 7e 04 7d 5d 7d 5d 01 01 a7 7e 05 00 00 7d 5e 7d 5d 01 8a 7e 03 7d 5e dc 01 30 7e 02 7d 5e 7d 5d d6 7e 03 7d 5e 7d 5d 8f 9e 7e 01 f0 00 7e 02 7d 5d ad d7 7e 01 f0 00 7e 04 00 4c 01 48 19 7e 01 f0 00 7e 07 7d 5d 7d 5e 00 01 69 7d 5d 00 c6 7e 02 06 aa f7 7e 02 01 7d 5e be 7e 05 00 92 01 0b 01 0c 7e 02 7d 5e 00 a2 7e 05 7d 5e 01 7d 5d 01 fb 5b 7e\n",
+      "expected": "7d7d0101\n00007e7d01\n7edc01\n7e7d\n7e7d8f\n7dad\n004c0148\n7d7e0001697d00\n06aa\n017e\n0092010b01\n7e00\n7e017d01fb\nbad 4"
+    },
+    {
+      "label": "varied-16",
+      "stdin": "7e 01 b6 1e 7e 08 01 e7 01 01 01 c7 7d 5e 01 1a 7e 09 01 00 00 7d 5e 7d 5d 00 01 74 7d 5d b1 7e 09 7d 5e 01 7d 5d 01 7d 5e 01 7d 5e a0 7d 5d d3 7e 04 7d 5e 00 7d 5d 01 35 7e 01 00 15 7e 02 eb 00 02 7e 01 98 d4 7e 08 01 00 7d 5e 7d 5e 0f 01 01 01 df 7e 01 f0 00 7e 03 00 01 d7 04 7e 08 7d 5d 7d 5d 7d 5d 01 01 00 7d 5d 7d 5d ae 7e 05 7d 5e 00 8d 7d 5d 16 f2 7e 08 01 7d 5d 7d 5e 00 01 7d 5e 7d 5d 7d 5e a4 7e 09 00 7d 5d 01 ce d6 00 01 af 7d 5d 7d 5d 7e 07 7d 5e fe 01 01 fd 7d 5e 00 13 7e 03 b7 9a 7d 5e d8 7e 06 00 7d 5d 00 7d 5d 00 7d 5d 24 7e\n",
+      "expected": "b6\n01e7010101c77e01\n0100007e7d0001747d\n7e017d017e017ea07d\n7e007d01\n00\neb00\n98\n01007e7e0f010101\n0001d7\n7d7d7d0101007d7d\n7e008d7d16\n017d7e00017e7d7e\n007d01ced60001af7d\n7efe0101fd7e00\nb79a7e\n007d007d007d\nbad 1"
+    },
+    {
+      "label": "varied-17",
+      "stdin": "7e 04 00 01 01 7d 5d 85 7e 01 f0 00 7e 01 f0 00 7e 01 f0 00 7e 07 01 01 01 01 01 01 01 82 7e 07 7d 5e 01 00 7d 5d 00 11 00 cf 7e 01 f0 00 7e 04 89 a3 7d 5d 01 a1 7e 01 f0 00 7e 01 f0 00 7e 08 fa 01 01 7d 5d 7d 5d 7d 5d 9d 7d 5e 96 7e 01 f0 00 7e 01 f0 00 7e 02 41 00 98 7e 08 97 7d 5d 7d 5d 00 01 00 01 00 55 7e 06 01 7d 5e 7d 5d 00 7d 5d 01 a9 7e 07 01 a6 7d 5d 7d 5d 7d 5d 7d 5d 01 9b 7e 02 00 7d 5d a2 7e 01 f0 00 7e\n",
+      "expected": "0001017d\n01010101010101\n7e01007d001100\n89a37d01\nfa01017d7d7d9d7e\n4100\n977d7d0001000100\n017e7d007d01\n01a67d7d7d7d01\n007d\nbad 9"
+    },
+    {
+      "label": "varied-18",
+      "stdin": "7e 01 f0 00 7e 07 9d 7d 5d 50 00 7d 5d 7d 5e 7d 5e 74 7e 00 00 7e 00 00 7e 01 f0 00 7e 04 2c 7d 5d 01 01 4d 7e 01 f0 00 7e 09 ac d2 7d 5d d4 7d 5d 01 01 7d 5e 01 fb 7e 07 7d 5d 7d 5d 7d 5e 01 01 00 00 ae 7e 01 00 15 7e 01 f0 00 7e 01 f0 00 7e 07 01 69 01 01 0e 01 7d 5d b4 7e 03 7d 5d 00 7d 5e b1 7e 01 f0 00 7e 08 00 7d 5d 01 01 10 00 01 7d 5e f2 7e 02 00 01 d1 7e 01 f0 00 7e 01 01 12 7e 04 00 7d 5e 7b 00 f1 7e\n",
+      "expected": "9d7d50007d7e7e\n-\n-\n2c7d0101\nacd27dd47d01017e01\n7d7d7e01010000\n00\n016901010e017d\n7d007e\n007d01011000017e\n0001\n01\n007e7b00\nbad 7"
+    },
+    {
+      "label": "varied-19",
+      "stdin": "7e 09 00 7d 5e 00 7d 5d 1e ae 01 00 7d 5e 0a 7e 04 1d 01 00 0e 57 7e 06 00 21 01 7d 5d 7d 5e 7d 5e 23 7e 09 7d 5d 6b 7d 5e 7d 5e 7d 5d 00 7d 5d 7d 5e 01 63 7e 00 00 7e 01 f0 00 7e 01 f0 00 7e 01 f0 00 7e 03 7d 5d 7d 5e 53 06 7e 05 31 01 7d 5d 01 01 4b 7e 00 00 7e 02 01 7d 5d b7 7e 01 f0 00 7e 01 f0 00 7e 04 fb e6 00 7d 5d c1 7e 01 f0 00 7e 04 0a e9 7d 5e 00 93 7e 01 01 12 7e 00 00 7e 07 7d 5e 00 00 00 7d 5d 7d 5d 96 3e 7e 00 00 7e\n",
+      "expected": "007e007d1eae01007e\n1d01000e\n0021017d7e7e\n7d6b7e7e7d007d7e01\n-\n7d7e53\n31017d0101\n-\n017d\nfbe6007d\n0ae97e00\n01\n-\n7e0000007d7d96\n-\nbad 6"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+schema_version = "1.4"
+artifacts = [ "/app/submission.c",]
+
+[task]
+name = "infronai/led-temporal-dither"
+version = "1.0.0"
+description = "Distribute fractional PWM levels across frames while respecting both a hard cap and fairness."
+keywords = [ "agent-evaluation", "c", "display", "embedded-systems", "fairness", "firmware", "power-budget", "pwm",]
+[[task.authors]]
+name = "EmbeddedGym"
+
+[metadata]
+category = "display"
+difficulty = "hard"
+tags = [ "pwm", "fairness", "power-budget",]
+
+[agent]
+user = "agent"
+timeout_sec = 1800
+
+[environment]
+build_timeout_sec = 600
+cpus = 1
+memory_mb = 512
+storage_mb = 4096
+
+[verifier]
+timeout_sec = 120
+environment_mode = "separate"
+
+[verifier.environment]
+cpus = 1
+memory_mb = 512
+storage_mb = 4096
+network_mode = "no-network"

@@ -1,0 +1,35 @@
+schema_version = "1.4"
+artifacts = [ "/app/submission.py",]
+
+[task]
+name = "infronai/sleep-coalescing"
+version = "1.0.0"
+description = "Find the least-energy schedule of device wakeups under overlapping alarm windows."
+keywords = [ "agent-evaluation", "embedded-systems", "energy", "firmware", "optimization", "power", "python", "timers",]
+[[task.authors]]
+name = "EmbeddedGym"
+
+[metadata]
+category = "power"
+difficulty = "hard"
+tags = [ "energy", "optimization", "timers",]
+
+[agent]
+user = "agent"
+timeout_sec = 1800
+
+[environment]
+build_timeout_sec = 600
+cpus = 1
+memory_mb = 512
+storage_mb = 4096
+
+[verifier]
+timeout_sec = 120
+environment_mode = "separate"
+
+[verifier.environment]
+cpus = 1
+memory_mb = 512
+storage_mb = 4096
+network_mode = "no-network"

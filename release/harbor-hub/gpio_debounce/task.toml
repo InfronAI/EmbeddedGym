@@ -1,0 +1,35 @@
+schema_version = "1.4"
+artifacts = [ "/app/submission.py",]
+
+[task]
+name = "infronai/gpio-debounce"
+version = "1.0.0"
+description = "Repair an event-driven button debouncer for sparse GPIO captures."
+keywords = [ "agent-evaluation", "debounce", "embedded-systems", "firmware", "gpio", "peripherals", "python",]
+[[task.authors]]
+name = "EmbeddedGym"
+
+[metadata]
+category = "peripherals"
+difficulty = "easy"
+tags = [ "gpio", "debounce",]
+
+[agent]
+user = "agent"
+timeout_sec = 600
+
+[environment]
+build_timeout_sec = 600
+cpus = 1
+memory_mb = 512
+storage_mb = 4096
+
+[verifier]
+timeout_sec = 120
+environment_mode = "separate"
+
+[verifier.environment]
+cpus = 1
+memory_mb = 512
+storage_mb = 4096
+network_mode = "no-network"

@@ -1,0 +1,32 @@
+schema_version = "1.4"
+artifacts = ["/app/submission.py"]
+
+[task]
+name = "embeddedgym/dma-ping-pong"
+version = "1.0.0"
+description = "Implement a deterministic model of two DMA banks and a serial consumer."
+
+[metadata]
+category = "peripherals"
+difficulty = "easy"
+tags = ["dma", "simulation"]
+
+[agent]
+user = "agent"
+timeout_sec = 600
+
+[environment]
+build_timeout_sec = 600
+cpus = 1
+memory_mb = 512
+storage_mb = 4096
+
+[verifier]
+timeout_sec = 120
+environment_mode = "separate"
+
+[verifier.environment]
+cpus = 1
+memory_mb = 512
+storage_mb = 4096
+network_mode = "no-network"

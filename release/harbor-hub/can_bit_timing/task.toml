@@ -1,0 +1,35 @@
+schema_version = "1.4"
+artifacts = [ "/app/submission.py",]
+
+[task]
+name = "infronai/can-bit-timing"
+version = "1.0.0"
+description = "Select nominal CAN bit timing under bitrate, sample point and synchronization constraints."
+keywords = [ "agent-evaluation", "can", "embedded-systems", "firmware", "peripherals", "python", "rational-arithmetic", "timing",]
+[[task.authors]]
+name = "EmbeddedGym"
+
+[metadata]
+category = "peripherals"
+difficulty = "hard"
+tags = [ "can", "rational-arithmetic", "timing",]
+
+[agent]
+user = "agent"
+timeout_sec = 1800
+
+[environment]
+build_timeout_sec = 600
+cpus = 1
+memory_mb = 512
+storage_mb = 4096
+
+[verifier]
+timeout_sec = 120
+environment_mode = "separate"
+
+[verifier.environment]
+cpus = 1
+memory_mb = 512
+storage_mb = 4096
+network_mode = "no-network"

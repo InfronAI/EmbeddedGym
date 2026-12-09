@@ -1,0 +1,209 @@
+{
+  "task": "can_bit_timing",
+  "kind": "py",
+  "cases": [
+    {
+      "label": "sjw-constraint",
+      "stdin": "{\"clock\":8000000,\"bitrate\":500000,\"sample_permille\":875,\"max_error_ppm\":0,\"prescaler_max\":4,\"tseg1_max\":15,\"tseg2_max\":4,\"sjw\":3}\n",
+      "expected": {
+        "prescaler": 1,
+        "tseg1": 12,
+        "tseg2": 3,
+        "error_ppm": 0,
+        "sample_permille": 812
+      }
+    },
+    {
+      "label": "rounding-cannot-admit",
+      "stdin": "{\"clock\":3000001,\"bitrate\":1000000,\"sample_permille\":666,\"max_error_ppm\":0,\"prescaler_max\":1,\"tseg1_max\":1,\"tseg2_max\":1,\"sjw\":1}\n",
+      "expected": {
+        "error": "unreachable"
+      }
+    },
+    {
+      "label": "rounded-report",
+      "stdin": "{\"clock\":3000013,\"bitrate\":1000000,\"sample_permille\":666,\"max_error_ppm\":5,\"prescaler_max\":1,\"tseg1_max\":1,\"tseg2_max\":1,\"sjw\":1}\n",
+      "expected": {
+        "prescaler": 1,
+        "tseg1": 1,
+        "tseg2": 1,
+        "error_ppm": 4,
+        "sample_permille": 666
+      }
+    },
+    {
+      "label": "varied-01",
+      "stdin": "{\"clock\":10635203,\"bitrate\":125000,\"sample_permille\":828,\"max_error_ppm\":28326,\"prescaler_max\":2,\"tseg1_max\":12,\"tseg2_max\":3,\"sjw\":3}\n",
+      "expected": {
+        "error": "unreachable"
+      }
+    },
+    {
+      "label": "varied-02",
+      "stdin": "{\"clock\":7625000,\"bitrate\":125000,\"sample_permille\":669,\"max_error_ppm\":22447,\"prescaler_max\":3,\"tseg1_max\":6,\"tseg2_max\":3,\"sjw\":4}\n",
+      "expected": {
+        "error": "unreachable"
+      }
+    },
+    {
+      "label": "varied-03",
+      "stdin": "{\"clock\":21005000,\"bitrate\":1000000,\"sample_permille\":868,\"max_error_ppm\":3559,\"prescaler_max\":4,\"tseg1_max\":5,\"tseg2_max\":3,\"sjw\":1}\n",
+      "expected": {
+        "prescaler": 3,
+        "tseg1": 5,
+        "tseg2": 1,
+        "error_ppm": 238,
+        "sample_permille": 857
+      }
+    },
+    {
+      "label": "varied-04",
+      "stdin": "{\"clock\":6505000,\"bitrate\":250000,\"sample_permille\":852,\"max_error_ppm\":30553,\"prescaler_max\":5,\"tseg1_max\":5,\"tseg2_max\":6,\"sjw\":4}\n",
+      "expected": {
+        "error": "unreachable"
+      }
+    },
+    {
+      "label": "varied-05",
+      "stdin": "{\"clock\":25510203,\"bitrate\":500000,\"sample_permille\":801,\"max_error_ppm\":33868,\"prescaler_max\":6,\"tseg1_max\":10,\"tseg2_max\":7,\"sjw\":2}\n",
+      "expected": {
+        "prescaler": 3,
+        "tseg1": 10,
+        "tseg2": 6,
+        "error_ppm": 400,
+        "sample_permille": 647
+      }
+    },
+    {
+      "label": "varied-06",
+      "stdin": "{\"clock\":5255000,\"bitrate\":125000,\"sample_permille\":760,\"max_error_ppm\":24852,\"prescaler_max\":7,\"tseg1_max\":9,\"tseg2_max\":5,\"sjw\":4}\n",
+      "expected": {
+        "prescaler": 3,
+        "tseg1": 9,
+        "tseg2": 4,
+        "error_ppm": 952,
+        "sample_permille": 714
+      }
+    },
+    {
+      "label": "varied-07",
+      "stdin": "{\"clock\":6255000,\"bitrate\":250000,\"sample_permille\":527,\"max_error_ppm\":15314,\"prescaler_max\":8,\"tseg1_max\":10,\"tseg2_max\":6,\"sjw\":3}\n",
+      "expected": {
+        "prescaler": 5,
+        "tseg1": 1,
+        "tseg2": 3,
+        "error_ppm": 800,
+        "sample_permille": 400
+      }
+    },
+    {
+      "label": "varied-08",
+      "stdin": "{\"clock\":11005000,\"bitrate\":1000000,\"sample_permille\":849,\"max_error_ppm\":4859,\"prescaler_max\":9,\"tseg1_max\":10,\"tseg2_max\":7,\"sjw\":3}\n",
+      "expected": {
+        "prescaler": 1,
+        "tseg1": 7,
+        "tseg2": 3,
+        "error_ppm": 454,
+        "sample_permille": 727
+      }
+    },
+    {
+      "label": "varied-09",
+      "stdin": "{\"clock\":17010203,\"bitrate\":500000,\"sample_permille\":696,\"max_error_ppm\":17606,\"prescaler_max\":10,\"tseg1_max\":10,\"tseg2_max\":7,\"sjw\":3}\n",
+      "expected": {
+        "prescaler": 2,
+        "tseg1": 10,
+        "tseg2": 6,
+        "error_ppm": 600,
+        "sample_permille": 647
+      }
+    },
+    {
+      "label": "varied-10",
+      "stdin": "{\"clock\":12005000,\"bitrate\":250000,\"sample_permille\":551,\"max_error_ppm\":16441,\"prescaler_max\":11,\"tseg1_max\":7,\"tseg2_max\":4,\"sjw\":3}\n",
+      "expected": {
+        "prescaler": 6,
+        "tseg1": 3,
+        "tseg2": 4,
+        "error_ppm": 416,
+        "sample_permille": 500
+      }
+    },
+    {
+      "label": "varied-11",
+      "stdin": "{\"clock\":20505000,\"bitrate\":250000,\"sample_permille\":871,\"max_error_ppm\":16405,\"prescaler_max\":12,\"tseg1_max\":9,\"tseg2_max\":3,\"sjw\":3}\n",
+      "expected": {
+        "prescaler": 9,
+        "tseg1": 5,
+        "tseg2": 3,
+        "error_ppm": 12592,
+        "sample_permille": 666
+      }
+    },
+    {
+      "label": "varied-12",
+      "stdin": "{\"clock\":33000000,\"bitrate\":500000,\"sample_permille\":871,\"max_error_ppm\":2583,\"prescaler_max\":13,\"tseg1_max\":12,\"tseg2_max\":7,\"sjw\":3}\n",
+      "expected": {
+        "prescaler": 6,
+        "tseg1": 7,
+        "tseg2": 3,
+        "error_ppm": 0,
+        "sample_permille": 727
+      }
+    },
+    {
+      "label": "varied-13",
+      "stdin": "{\"clock\":30000000,\"bitrate\":1000000,\"sample_permille\":737,\"max_error_ppm\":8351,\"prescaler_max\":14,\"tseg1_max\":11,\"tseg2_max\":2,\"sjw\":4}\n",
+      "expected": {
+        "error": "unreachable"
+      }
+    },
+    {
+      "label": "varied-14",
+      "stdin": "{\"clock\":42000000,\"bitrate\":1000000,\"sample_permille\":827,\"max_error_ppm\":9720,\"prescaler_max\":15,\"tseg1_max\":12,\"tseg2_max\":7,\"sjw\":4}\n",
+      "expected": {
+        "prescaler": 3,
+        "tseg1": 9,
+        "tseg2": 4,
+        "error_ppm": 0,
+        "sample_permille": 714
+      }
+    },
+    {
+      "label": "varied-15",
+      "stdin": "{\"clock\":7000000,\"bitrate\":500000,\"sample_permille\":612,\"max_error_ppm\":4132,\"prescaler_max\":16,\"tseg1_max\":7,\"tseg2_max\":4,\"sjw\":1}\n",
+      "expected": {
+        "prescaler": 2,
+        "tseg1": 3,
+        "tseg2": 3,
+        "error_ppm": 0,
+        "sample_permille": 571
+      }
+    },
+    {
+      "label": "varied-16",
+      "stdin": "{\"clock\":6755000,\"bitrate\":250000,\"sample_permille\":895,\"max_error_ppm\":29112,\"prescaler_max\":17,\"tseg1_max\":5,\"tseg2_max\":3,\"sjw\":4}\n",
+      "expected": {
+        "error": "unreachable"
+      }
+    },
+    {
+      "label": "varied-17",
+      "stdin": "{\"clock\":40005000,\"bitrate\":1000000,\"sample_permille\":650,\"max_error_ppm\":9178,\"prescaler_max\":18,\"tseg1_max\":6,\"tseg2_max\":3,\"sjw\":2}\n",
+      "expected": {
+        "prescaler": 5,
+        "tseg1": 4,
+        "tseg2": 3,
+        "error_ppm": 125,
+        "sample_permille": 625
+      }
+    },
+    {
+      "label": "varied-18",
+      "stdin": "{\"clock\":20510203,\"bitrate\":500000,\"sample_permille\":713,\"max_error_ppm\":4547,\"prescaler_max\":19,\"tseg1_max\":12,\"tseg2_max\":4,\"sjw\":3}\n",
+      "expected": {
+        "error": "unreachable"
+      }
+    }
+  ]
+}

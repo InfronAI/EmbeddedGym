@@ -1,0 +1,35 @@
+schema_version = "1.4"
+artifacts = [ "/app/submission.py",]
+
+[task]
+name = "infronai/irq-accounting"
+version = "1.0.0"
+description = "Repair an IRQ profiler that must separate exclusive time from nested handler time."
+keywords = [ "agent-evaluation", "embedded-systems", "firmware", "irq", "profiling", "python", "timing",]
+[[task.authors]]
+name = "EmbeddedGym"
+
+[metadata]
+category = "timing"
+difficulty = "medium"
+tags = [ "irq", "profiling",]
+
+[agent]
+user = "agent"
+timeout_sec = 1200
+
+[environment]
+build_timeout_sec = 600
+cpus = 1
+memory_mb = 512
+storage_mb = 4096
+
+[verifier]
+timeout_sec = 120
+environment_mode = "separate"
+
+[verifier.environment]
+cpus = 1
+memory_mb = 512
+storage_mb = 4096
+network_mode = "no-network"

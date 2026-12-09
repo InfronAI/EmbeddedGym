@@ -1,0 +1,216 @@
+{
+  "task": "battery_coulomb",
+  "kind": "py",
+  "cases": [
+    {
+      "label": "opposite-rails",
+      "stdin": "{\"capacity\":30,\"initial\":10,\"max_gap\":10,\"samples\":[[0,-10],[3,-10],[4,50],[5,50]]}\n",
+      "expected": {
+        "charge": 30,
+        "spill_low": 50,
+        "spill_high": 110,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "gap-equality",
+      "stdin": "{\"capacity\":100,\"initial\":35,\"max_gap\":4,\"samples\":[[1,1],[5,2],[10,3]]}\n",
+      "expected": {
+        "charge": 47,
+        "spill_low": 0,
+        "spill_high": 0,
+        "skipped": 1
+      }
+    },
+    {
+      "label": "missing-span",
+      "stdin": "{\"capacity\":100,\"initial\":10,\"max_gap\":10,\"samples\":[[0,1],[2,null],[4,2]]}\n",
+      "expected": {
+        "charge": 10,
+        "spill_low": 0,
+        "spill_high": 0,
+        "skipped": 2
+      }
+    },
+    {
+      "label": "varied-01",
+      "stdin": "{\"capacity\":500,\"initial\":467,\"max_gap\":7,\"samples\":[[2,15],[5,null],[14,null],[19,null]]}\n",
+      "expected": {
+        "charge": 467,
+        "spill_low": 0,
+        "spill_high": 0,
+        "skipped": 3
+      }
+    },
+    {
+      "label": "varied-02",
+      "stdin": "{\"capacity\":500,\"initial\":327,\"max_gap\":7,\"samples\":[[7,2],[10,15],[13,-6],[19,19],[31,-13]]}\n",
+      "expected": {
+        "charge": 483,
+        "spill_low": 0,
+        "spill_high": 0,
+        "skipped": 1
+      }
+    },
+    {
+      "label": "varied-03",
+      "stdin": "{\"capacity\":500,\"initial\":413,\"max_gap\":7,\"samples\":[[2,19],[5,null],[9,null],[11,null],[22,-11],[34,-10]]}\n",
+      "expected": {
+        "charge": 413,
+        "spill_low": 0,
+        "spill_high": 0,
+        "skipped": 5
+      }
+    },
+    {
+      "label": "varied-04",
+      "stdin": "{\"capacity\":500,\"initial\":213,\"max_gap\":7,\"samples\":[[5,null],[9,null],[14,null],[24,null],[29,null],[33,null],[41,-13]]}\n",
+      "expected": {
+        "charge": 213,
+        "spill_low": 0,
+        "spill_high": 0,
+        "skipped": 6
+      }
+    },
+    {
+      "label": "varied-05",
+      "stdin": "{\"capacity\":500,\"initial\":372,\"max_gap\":7,\"samples\":[[4,null],[5,null],[12,-7],[15,-14],[25,15],[27,0],[33,16],[36,null]]}\n",
+      "expected": {
+        "charge": 435,
+        "spill_low": 0,
+        "spill_high": 0,
+        "skipped": 4
+      }
+    },
+    {
+      "label": "varied-06",
+      "stdin": "{\"capacity\":500,\"initial\":1,\"max_gap\":7,\"samples\":[[3,4],[12,1],[23,-13],[25,-9],[33,null],[34,null],[45,null],[48,null],[54,null]]}\n",
+      "expected": {
+        "charge": 0,
+        "spill_low": 43,
+        "spill_high": 0,
+        "skipped": 7
+      }
+    },
+    {
+      "label": "varied-07",
+      "stdin": "{\"capacity\":500,\"initial\":490,\"max_gap\":7,\"samples\":[[1,-3],[13,20],[16,1],[19,-16],[30,-9],[34,null],[37,null],[43,null],[48,null],[49,null]]}\n",
+      "expected": {
+        "charge": 455,
+        "spill_low": 0,
+        "spill_high": 53,
+        "skipped": 7
+      }
+    },
+    {
+      "label": "varied-08",
+      "stdin": "{\"capacity\":500,\"initial\":83,\"max_gap\":7,\"samples\":[[5,2],[12,null],[23,-20],[33,null],[37,0],[49,6],[58,-17],[69,null],[72,null],[81,-13],[86,null]]}\n",
+      "expected": {
+        "charge": 83,
+        "spill_low": 0,
+        "spill_high": 0,
+        "skipped": 10
+      }
+    },
+    {
+      "label": "varied-09",
+      "stdin": "{\"capacity\":500,\"initial\":261,\"max_gap\":7,\"samples\":[[3,-10],[6,null],[13,-11],[18,null],[25,6],[29,null],[34,null],[39,-6],[44,7],[52,null],[59,null],[62,null]]}\n",
+      "expected": {
+        "charge": 266,
+        "spill_low": 0,
+        "spill_high": 0,
+        "skipped": 10
+      }
+    },
+    {
+      "label": "varied-10",
+      "stdin": "{\"capacity\":500,\"initial\":221,\"max_gap\":7,\"samples\":[[2,-18],[10,-10],[18,null],[21,-11],[30,9],[35,null],[44,null],[54,-4],[59,null],[70,0],[76,null],[81,null],[88,null]]}\n",
+      "expected": {
+        "charge": 221,
+        "spill_low": 0,
+        "spill_high": 0,
+        "skipped": 12
+      }
+    },
+    {
+      "label": "varied-11",
+      "stdin": "{\"capacity\":500,\"initial\":38,\"max_gap\":7,\"samples\":[[1,19],[5,19],[9,null],[15,-1],[16,null],[19,18],[24,3],[27,null],[32,1],[38,null],[49,18],[56,null],[57,14],[63,null]]}\n",
+      "expected": {
+        "charge": 295,
+        "spill_low": 0,
+        "spill_high": 0,
+        "skipped": 11
+      }
+    },
+    {
+      "label": "varied-12",
+      "stdin": "{\"capacity\":500,\"initial\":105,\"max_gap\":7,\"samples\":[[1,null],[9,4],[14,13],[21,5],[30,null],[40,null],[45,null],[47,3],[54,-13],[66,-6],[74,2],[76,null],[77,-1],[88,-8],[96,-9]]}\n",
+      "expected": {
+        "charge": 246,
+        "spill_low": 0,
+        "spill_high": 0,
+        "skipped": 11
+      }
+    },
+    {
+      "label": "varied-13",
+      "stdin": "{\"capacity\":500,\"initial\":81,\"max_gap\":7,\"samples\":[[3,-16],[11,18],[18,14],[27,null],[35,null],[39,-12],[41,null],[50,-2],[57,2],[60,null],[62,-9],[74,null],[75,null],[80,null],[91,null],[93,null]]}\n",
+      "expected": {
+        "charge": 305,
+        "spill_low": 0,
+        "spill_high": 0,
+        "skipped": 13
+      }
+    },
+    {
+      "label": "varied-14",
+      "stdin": "{\"capacity\":500,\"initial\":99,\"max_gap\":7,\"samples\":[[5,4],[15,7],[18,null],[30,null],[34,19],[35,null],[46,null],[50,null],[59,-5],[68,-9],[70,null],[73,null],[80,-5],[92,null],[98,null],[101,19],[102,11]]}\n",
+      "expected": {
+        "charge": 129,
+        "spill_low": 0,
+        "spill_high": 0,
+        "skipped": 15
+      }
+    },
+    {
+      "label": "varied-15",
+      "stdin": "{\"capacity\":500,\"initial\":125,\"max_gap\":7,\"samples\":[[12,-6],[20,14],[30,-6],[39,13],[47,-3],[48,null],[59,null],[65,8],[67,16],[69,14],[72,null],[73,-1],[77,null],[87,null],[93,null],[96,-2],[108,9],[118,null]]}\n",
+      "expected": {
+        "charge": 233,
+        "spill_low": 0,
+        "spill_high": 0,
+        "skipped": 15
+      }
+    },
+    {
+      "label": "varied-16",
+      "stdin": "{\"capacity\":500,\"initial\":207,\"max_gap\":7,\"samples\":[[5,8],[6,null],[17,-10],[27,-12],[34,null],[39,12],[44,16],[52,4],[62,-14],[71,null],[73,null],[84,null],[92,null],[103,null],[115,2],[121,null],[128,null],[132,-13],[140,-17]]}\n",
+      "expected": {
+        "charge": 347,
+        "spill_low": 0,
+        "spill_high": 0,
+        "skipped": 17
+      }
+    },
+    {
+      "label": "varied-17",
+      "stdin": "{\"capacity\":500,\"initial\":444,\"max_gap\":7,\"samples\":[[8,-19],[15,15],[24,null],[26,12],[28,null],[39,9],[44,null],[55,-11],[66,null],[75,null],[87,12],[96,null],[102,null],[106,null],[117,null],[126,6],[137,null],[138,-11],[140,null],[141,-4]]}\n",
+      "expected": {
+        "charge": 416,
+        "spill_low": 0,
+        "spill_high": 0,
+        "skipped": 18
+      }
+    },
+    {
+      "label": "varied-18",
+      "stdin": "{\"capacity\":500,\"initial\":486,\"max_gap\":7,\"samples\":[[5,-2],[7,4],[10,4],[11,null],[13,null],[14,-20],[24,null],[35,null],[37,17],[40,null],[41,14],[50,8],[53,-11],[63,null],[73,null],[83,null],[93,-12],[102,-6],[111,null],[123,-14],[132,-10]]}\n",
+      "expected": {
+        "charge": 491,
+        "spill_low": 0,
+        "spill_high": 14,
+        "skipped": 17
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+schema_version = "1.4"
+artifacts = [ "/app/submission.py",]
+
+[task]
+name = "infronai/register-layout"
+version = "1.0.0"
+description = "Compile register and bitfield declarations into a sorted, numeric mask manifest."
+keywords = [ "agent-evaluation", "bitmasks", "embedded-systems", "firmware", "python", "registers", "tooling", "validation",]
+[[task.authors]]
+name = "EmbeddedGym"
+
+[metadata]
+category = "tooling"
+difficulty = "hard"
+tags = [ "registers", "validation", "bitmasks",]
+
+[agent]
+user = "agent"
+timeout_sec = 1800
+
+[environment]
+build_timeout_sec = 600
+cpus = 1
+memory_mb = 512
+storage_mb = 4096
+
+[verifier]
+timeout_sec = 120
+environment_mode = "separate"
+
+[verifier.environment]
+cpus = 1
+memory_mb = 512
+storage_mb = 4096
+network_mode = "no-network"

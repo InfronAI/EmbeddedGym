@@ -1,0 +1,197 @@
+{
+  "task": "tlv_migration",
+  "kind": "py",
+  "cases": [
+    {
+      "label": "reverse-versions",
+      "stdin": "{\"blob\":\"0202d0070101018000800100\"}\n",
+      "expected": {
+        "blob": "0202e8038000800100"
+      }
+    },
+    {
+      "label": "invalid-before-truncation",
+      "stdin": "{\"blob\":\"03010201\"}\n",
+      "expected": {
+        "error": "invalid",
+        "offset": 0
+      }
+    },
+    {
+      "label": "truncated-extension",
+      "stdin": "{\"blob\":\"c10210\"}\n",
+      "expected": {
+        "error": "truncated",
+        "offset": 0
+      }
+    },
+    {
+      "label": "empty-period",
+      "stdin": "{\"blob\":\"800002020000\"}\n",
+      "expected": {
+        "error": "invalid",
+        "offset": 2
+      }
+    },
+    {
+      "label": "legacy-period-overflow",
+      "stdin": "{\"blob\":\"010142\"}\n",
+      "expected": {
+        "error": "invalid",
+        "offset": 0
+      }
+    },
+    {
+      "label": "varied-01",
+      "stdin": "{\"blob\":\"ed00ed041c27f1ee020004027af2\"}\n",
+      "expected": {
+        "error": "invalid",
+        "offset": 8
+      }
+    },
+    {
+      "label": "varied-02",
+      "stdin": "{\"blob\":\"01000202b1e1ed01e8ed00ed04958f760f\"}\n",
+      "expected": {
+        "error": "invalid",
+        "offset": 0
+      }
+    },
+    {
+      "label": "varied-03",
+      "stdin": "{\"blob\":\"0203659bcc01022e19460447b8405c46000404b84263b4010144\"}\n",
+      "expected": {
+        "error": "invalid",
+        "offset": 0
+      }
+    },
+    {
+      "label": "varied-04",
+      "stdin": "{\"blob\":\"01000405e443f0a61fed00010514b30f2fb5460169ed02bdda0401c7\"}\n",
+      "expected": {
+        "error": "invalid",
+        "offset": 0
+      }
+    },
+    {
+      "label": "varied-05",
+      "stdin": "{\"blob\":\"03010004058f902c593d0200040444855fb60404880135ea03010004000402ec86\"}\n",
+      "expected": {
+        "error": "invalid",
+        "offset": 10
+      }
+    },
+    {
+      "label": "varied-06",
+      "stdin": "{\"blob\":\"0202d9b30200460460717b6f01031877f34605d21e0034cd010275044602a01d0400020517d133e2c6\"}\n",
+      "expected": {
+        "error": "invalid",
+        "offset": 4
+      }
+    },
+    {
+      "label": "varied-07",
+      "stdin": "{\"blob\":\"ed03f4a87e0401ae0405052084baa303010101044ca95c81ed030bf0f546043aed0db84600030101ed04f6d9c175\"}\n",
+      "expected": {
+        "error": "invalid",
+        "offset": 18
+      }
+    },
+    {
+      "label": "varied-08",
+      "stdin": "{\"blob\":\"46056c116c41b602000101784604e504aa1f4604d3d0a7e20401c0ed017c01000100ed04d1f8b6540403229c22\"}\n",
+      "expected": {
+        "error": "invalid",
+        "offset": 7
+      }
+    },
+    {
+      "label": "varied-09",
+      "stdin": "{\"blob\":\"0101a002058edd3f00570301010102458703010101018103010102018a040508464a94ad0405440795a0ec04025acf030101\"}\n",
+      "expected": {
+        "error": "invalid",
+        "offset": 0
+      }
+    },
+    {
+      "label": "varied-10",
+      "stdin": "{\"blob\":\"020046011b0201a2020478951b120102add9460284610200ed000204ac0fc5070202ed640203dc0e6003010102015e\"}\n",
+      "expected": {
+        "error": "invalid",
+        "offset": 0
+      }
+    },
+    {
+      "label": "varied-11",
+      "stdin": "{\"blob\":\"0301010201c7030100020238bf040001000105ab7dd7719302023d12460431e88d8ced0284d804040b55322601059c906cec8604000103027d06\"}\n",
+      "expected": {
+        "error": "invalid",
+        "offset": 3
+      }
+    },
+    {
+      "label": "varied-12",
+      "stdin": "{\"blob\":\"46004604e8d8397f0103afbeb4030100ed041b0dea3502058ab6adc7d64603fa162ced0552421f43e30100030101ed03690111010533dd357d9a0404eb2e40c204004605ced92f8f5e\"}\n",
+      "expected": {
+        "error": "invalid",
+        "offset": 8
+      }
+    },
+    {
+      "label": "varied-13",
+      "stdin": "{\"blob\":\"0301000201484605c92a921a17ed054a8c7b26920404b71334af4603af224a04030269e3030100460002012b0301010301000301000104312f78350102fdeb01037ac90f\"}\n",
+      "expected": {
+        "error": "invalid",
+        "offset": 3
+      }
+    },
+    {
+      "label": "varied-14",
+      "stdin": "{\"blob\":\"ed00ed03d1507a0205937183098a020431b85ea94604b4aff4910402afd5ed01ff04010b0301010301000301000403f48918ed03e4475b0201c402039f63710102df354600\"}\n",
+      "expected": {
+        "error": "invalid",
+        "offset": 7
+      }
+    },
+    {
+      "label": "varied-15",
+      "stdin": "{\"blob\":\"030101ed048506481b010001028e9046027c8704035a0bb80101b001050f53fd49450104907c3ce246045c7d29870202a3fa04053f87de8e194602052c04035cadd30101e50203ce72bc04004602eb14\"}\n",
+      "expected": {
+        "error": "invalid",
+        "offset": 9
+      }
+    },
+    {
+      "label": "varied-16",
+      "stdin": "{\"blob\":\"0301000203f0a90e0301000202800302013002000203dc5235030101010528728631be4601df010558b77006baed026274ed01e5020484a21797ed018c04035c255c04028c7d46012f020324e0a0\"}\n",
+      "expected": {
+        "error": "invalid",
+        "offset": 3
+      }
+    },
+    {
+      "label": "varied-17",
+      "stdin": "{\"blob\":\"ed000103c67381ed00010247750200ed04ff52089e0102b2a64601240203d61dc00301010200ed051a9a9eb1b6ed03d6f3e00101f5460361df914602dd67ed0511d4ec40d203010104054a2045a817030100\"}\n",
+      "expected": {
+        "error": "invalid",
+        "offset": 2
+      }
+    },
+    {
+      "label": "varied-18",
+      "stdin": "{\"blob\":\"020480aa903b01039afffa4602cd0546032a5a790301010403dc77a5ed000301010102bb3f46055c1bf5ed780204a412a25f0105aca69a12fd02000104b10ca3ae4605bd65072356ed050822514c98ed01b30103625a4eed01b50201210205bffcad4337\"}\n",
+      "expected": {
+        "error": "invalid",
+        "offset": 0
+      }
+    },
+    {
+      "label": "varied-19",
+      "stdin": "{\"blob\":\"46054d79e87400020433ec546f020459fbe2f8020362c8beed05825157b3440103ccb826020110460002020ff904028469460001053a7bdad7ed0101ce0402483a0204dd62865b0203af7375020543075697f902049804f18c020206000400460229aa4605032664a2d2\"}\n",
+      "expected": {
+        "error": "invalid",
+        "offset": 7
+      }
+    }
+  ]
+}

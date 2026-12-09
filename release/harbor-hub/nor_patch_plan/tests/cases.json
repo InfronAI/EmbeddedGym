@@ -1,0 +1,941 @@
+{
+  "task": "nor_patch_plan",
+  "kind": "py",
+  "cases": [
+    {
+      "label": "no-erase-page-boundary",
+      "stdin": "{\"sector_bytes\":8,\"page_bytes\":4,\"image\":\"ffffffffffffffff\",\"writes\":[[3,\"112233\"]]}\n",
+      "expected": {
+        "operations": [
+          [
+            "program",
+            3,
+            "11"
+          ],
+          [
+            "program",
+            4,
+            "2233"
+          ]
+        ],
+        "image": "ffffff112233ffff"
+      }
+    },
+    {
+      "label": "overwritten-request",
+      "stdin": "{\"sector_bytes\":4,\"page_bytes\":2,\"image\":\"00ffffff\",\"writes\":[[0,\"ff\"],[0,\"00\"]]}\n",
+      "expected": {
+        "operations": [],
+        "image": "00ffffff"
+      }
+    },
+    {
+      "label": "erase-to-all-ones",
+      "stdin": "{\"sector_bytes\":4,\"page_bytes\":2,\"image\":\"ff00ffffffffffff\",\"writes\":[[1,\"ff\"]]}\n",
+      "expected": {
+        "operations": [
+          [
+            "erase",
+            0
+          ]
+        ],
+        "image": "ffffffffffffffff"
+      }
+    },
+    {
+      "label": "varied-01",
+      "stdin": "{\"sector_bytes\":8,\"page_bytes\":4,\"image\":\"7965f4fe078c3c2b5747e50a41c08ff6e1ee043b0823ded8\",\"writes\":[[17,\"e0c083f4\"]]}\n",
+      "expected": {
+        "operations": [
+          [
+            "erase",
+            16
+          ],
+          [
+            "program",
+            16,
+            "e1e0c083"
+          ],
+          [
+            "program",
+            20,
+            "f423ded8"
+          ]
+        ],
+        "image": "7965f4fe078c3c2b5747e50a41c08ff6e1e0c083f423ded8"
+      }
+    },
+    {
+      "label": "varied-02",
+      "stdin": "{\"sector_bytes\":8,\"page_bytes\":4,\"image\":\"bf802233dc44793e2445593748b6e59aaef4e2dc7e8c0fb3\",\"writes\":[[10,\"c6\"],[1,\"e628f7191f7de9\"]]}\n",
+      "expected": {
+        "operations": [
+          [
+            "erase",
+            0
+          ],
+          [
+            "program",
+            0,
+            "bfe628f7"
+          ],
+          [
+            "program",
+            4,
+            "191f7de9"
+          ],
+          [
+            "erase",
+            8
+          ],
+          [
+            "program",
+            8,
+            "2445c637"
+          ],
+          [
+            "program",
+            12,
+            "48b6e59a"
+          ]
+        ],
+        "image": "bfe628f7191f7de92445c63748b6e59aaef4e2dc7e8c0fb3"
+      }
+    },
+    {
+      "label": "varied-03",
+      "stdin": "{\"sector_bytes\":8,\"page_bytes\":4,\"image\":\"30eac7e699d731102599f6fd3698b67ca1cc9d8634b72aaa\",\"writes\":[[23,\"fc\"],[3,\"111fc29feaa7\"],[19,\"acd5b2f7\"]]}\n",
+      "expected": {
+        "operations": [
+          [
+            "erase",
+            0
+          ],
+          [
+            "program",
+            0,
+            "30eac711"
+          ],
+          [
+            "program",
+            4,
+            "1fc29fea"
+          ],
+          [
+            "erase",
+            8
+          ],
+          [
+            "program",
+            8,
+            "a799f6fd"
+          ],
+          [
+            "program",
+            12,
+            "3698b67c"
+          ],
+          [
+            "erase",
+            16
+          ],
+          [
+            "program",
+            16,
+            "a1cc9dac"
+          ],
+          [
+            "program",
+            20,
+            "d5b2f7fc"
+          ]
+        ],
+        "image": "30eac7111fc29feaa799f6fd3698b67ca1cc9dacd5b2f7fc"
+      }
+    },
+    {
+      "label": "varied-04",
+      "stdin": "{\"sector_bytes\":8,\"page_bytes\":4,\"image\":\"00b3c16bb29ec0e8e000489b1511a7b3ac7359d1526f0216\",\"writes\":[[15,\"41eaafdb22\"],[19,\"b73e80b1\"],[9,\"01b722\"],[14,\"c76733806f\"]]}\n",
+      "expected": {
+        "operations": [
+          [
+            "erase",
+            8
+          ],
+          [
+            "program",
+            8,
+            "e001b722"
+          ],
+          [
+            "program",
+            12,
+            "1511c767"
+          ],
+          [
+            "erase",
+            16
+          ],
+          [
+            "program",
+            16,
+            "33806fb7"
+          ],
+          [
+            "program",
+            20,
+            "3e80b116"
+          ]
+        ],
+        "image": "00b3c16bb29ec0e8e001b7221511c76733806fb73e80b116"
+      }
+    },
+    {
+      "label": "varied-05",
+      "stdin": "{\"sector_bytes\":8,\"page_bytes\":4,\"image\":\"441062ed0fbd725472f08b39878171a568ab3133f11a26ef\",\"writes\":[[17,\"c72c48\"],[5,\"3f0adc\"],[1,\"1f380ffe4f\"],[7,\"7da39e3c\"],[20,\"c4d71431\"]]}\n",
+      "expected": {
+        "operations": [
+          [
+            "erase",
+            0
+          ],
+          [
+            "program",
+            0,
+            "441f380f"
+          ],
+          [
+            "program",
+            4,
+            "fe4f0a7d"
+          ],
+          [
+            "erase",
+            8
+          ],
+          [
+            "program",
+            8,
+            "a39e3c39"
+          ],
+          [
+            "program",
+            12,
+            "878171a5"
+          ],
+          [
+            "erase",
+            16
+          ],
+          [
+            "program",
+            16,
+            "68c72c48"
+          ],
+          [
+            "program",
+            20,
+            "c4d71431"
+          ]
+        ],
+        "image": "441f380ffe4f0a7da39e3c39878171a568c72c48c4d71431"
+      }
+    },
+    {
+      "label": "varied-06",
+      "stdin": "{\"sector_bytes\":8,\"page_bytes\":4,\"image\":\"8035e7261799d5b40cc4102dc4c4682440f9433fe51c11a1\",\"writes\":[[12,\"a6a64c77abebe2\"],[0,\"2a52adfb\"],[14,\"\"],[3,\"86dc6db7\"],[23,\"0e\"],[16,\"5707d93497ac68\"]]}\n",
+      "expected": {
+        "operations": [
+          [
+            "erase",
+            0
+          ],
+          [
+            "program",
+            0,
+            "2a52ad86"
+          ],
+          [
+            "program",
+            4,
+            "dc6db7b4"
+          ],
+          [
+            "erase",
+            8
+          ],
+          [
+            "program",
+            8,
+            "0cc4102d"
+          ],
+          [
+            "program",
+            12,
+            "a6a64c77"
+          ],
+          [
+            "erase",
+            16
+          ],
+          [
+            "program",
+            16,
+            "5707d934"
+          ],
+          [
+            "program",
+            20,
+            "97ac680e"
+          ]
+        ],
+        "image": "2a52ad86dc6db7b40cc4102da6a64c775707d93497ac680e"
+      }
+    },
+    {
+      "label": "varied-07",
+      "stdin": "{\"sector_bytes\":8,\"page_bytes\":4,\"image\":\"ee1333aba8c06a859dee00af95091e8de28bf876a473af36\",\"writes\":[[6,\"ea7b8c336d\"],[23,\"c9\"],[18,\"2620aaff9de1\"],[22,\"\"],[16,\"97\"],[2,\"2f0b\"],[16,\"c1a36651\"]]}\n",
+      "expected": {
+        "operations": [
+          [
+            "erase",
+            0
+          ],
+          [
+            "program",
+            0,
+            "ee132f0b"
+          ],
+          [
+            "program",
+            4,
+            "a8c0ea7b"
+          ],
+          [
+            "erase",
+            8
+          ],
+          [
+            "program",
+            8,
+            "8c336daf"
+          ],
+          [
+            "program",
+            12,
+            "95091e8d"
+          ],
+          [
+            "erase",
+            16
+          ],
+          [
+            "program",
+            16,
+            "c1a36651"
+          ],
+          [
+            "program",
+            20,
+            "aa"
+          ],
+          [
+            "program",
+            22,
+            "9de1"
+          ]
+        ],
+        "image": "ee132f0ba8c0ea7b8c336daf95091e8dc1a36651aaff9de1"
+      }
+    },
+    {
+      "label": "varied-08",
+      "stdin": "{\"sector_bytes\":8,\"page_bytes\":4,\"image\":\"554d6d0bb18e159d55dc9acdc5810b2971fc6f982652f676\",\"writes\":[[23,\"64\"],[18,\"24adf2ce61\"],[6,\"d7bbd06988\"],[23,\"65\"],[6,\"a8\"],[16,\"2651fc50\"],[19,\"153328b77e\"],[20,\"0a53\"]]}\n",
+      "expected": {
+        "operations": [
+          [
+            "erase",
+            0
+          ],
+          [
+            "program",
+            0,
+            "554d6d0b"
+          ],
+          [
+            "program",
+            4,
+            "b18ea8bb"
+          ],
+          [
+            "erase",
+            8
+          ],
+          [
+            "program",
+            8,
+            "d06988cd"
+          ],
+          [
+            "program",
+            12,
+            "c5810b29"
+          ],
+          [
+            "erase",
+            16
+          ],
+          [
+            "program",
+            16,
+            "2651fc15"
+          ],
+          [
+            "program",
+            20,
+            "0a53b77e"
+          ]
+        ],
+        "image": "554d6d0bb18ea8bbd06988cdc5810b292651fc150a53b77e"
+      }
+    },
+    {
+      "label": "varied-09",
+      "stdin": "{\"sector_bytes\":8,\"page_bytes\":4,\"image\":\"7d0e3de129816a2e0c5529c6533d51476065098611415760\",\"writes\":[[9,\"3a19f58874cc\"],[1,\"dac3ce09aa\"],[12,\"\"],[12,\"955f57\"],[20,\"bd\"],[3,\"372555\"],[12,\"9e6960d5\"],[0,\"2075\"],[9,\"427928f5bc7b\"]]}\n",
+      "expected": {
+        "operations": [
+          [
+            "erase",
+            0
+          ],
+          [
+            "program",
+            0,
+            "2075c337"
+          ],
+          [
+            "program",
+            4,
+            "25556a2e"
+          ],
+          [
+            "erase",
+            8
+          ],
+          [
+            "program",
+            8,
+            "0c427928"
+          ],
+          [
+            "program",
+            12,
+            "f5bc7bd5"
+          ],
+          [
+            "erase",
+            16
+          ],
+          [
+            "program",
+            16,
+            "60650986"
+          ],
+          [
+            "program",
+            20,
+            "bd415760"
+          ]
+        ],
+        "image": "2075c33725556a2e0c427928f5bc7bd560650986bd415760"
+      }
+    },
+    {
+      "label": "varied-10",
+      "stdin": "{\"sector_bytes\":8,\"page_bytes\":4,\"image\":\"209d1bda253b7772d140472a9deee77cda62c48d961ff193\",\"writes\":[[23,\"58\"],[16,\"\"],[15,\"cd797c849f121e\"],[21,\"0615\"],[22,\"7e7a\"],[4,\"955349b0\"],[10,\"\"],[9,\"310f6aa5\"],[12,\"b5d78299\"],[19,\"\"]]}\n",
+      "expected": {
+        "operations": [
+          [
+            "erase",
+            0
+          ],
+          [
+            "program",
+            0,
+            "209d1bda"
+          ],
+          [
+            "program",
+            4,
+            "955349b0"
+          ],
+          [
+            "erase",
+            8
+          ],
+          [
+            "program",
+            8,
+            "d1310f6a"
+          ],
+          [
+            "program",
+            12,
+            "b5d78299"
+          ],
+          [
+            "erase",
+            16
+          ],
+          [
+            "program",
+            16,
+            "797c849f"
+          ],
+          [
+            "program",
+            20,
+            "12067e7a"
+          ]
+        ],
+        "image": "209d1bda955349b0d1310f6ab5d78299797c849f12067e7a"
+      }
+    },
+    {
+      "label": "varied-11",
+      "stdin": "{\"sector_bytes\":8,\"page_bytes\":4,\"image\":\"b56718771133a76d2a50fcfeadc819ae5e4217af655220a8\",\"writes\":[[12,\"94\"],[13,\"beaf23b8\"],[1,\"7a75256d19bd\"],[4,\"0ebe12b1d2\"],[20,\"bd2059\"],[20,\"8b7641c8\"],[15,\"5522\"],[2,\"164f58\"],[10,\"\"],[21,\"6e\"],[16,\"d9bb76\"]]}\n",
+      "expected": {
+        "operations": [
+          [
+            "erase",
+            0
+          ],
+          [
+            "program",
+            0,
+            "b57a164f"
+          ],
+          [
+            "program",
+            4,
+            "58be12b1"
+          ],
+          [
+            "erase",
+            8
+          ],
+          [
+            "program",
+            8,
+            "d250fcfe"
+          ],
+          [
+            "program",
+            12,
+            "94beaf55"
+          ],
+          [
+            "erase",
+            16
+          ],
+          [
+            "program",
+            16,
+            "d9bb76af"
+          ],
+          [
+            "program",
+            20,
+            "8b6e41c8"
+          ]
+        ],
+        "image": "b57a164f58be12b1d250fcfe94beaf55d9bb76af8b6e41c8"
+      }
+    },
+    {
+      "label": "varied-12",
+      "stdin": "{\"sector_bytes\":8,\"page_bytes\":4,\"image\":\"10325ceb5b32da382fefaa1038d94bb780488ed256be37f6\",\"writes\":[[18,\"f0103f3165\"],[16,\"a4c9\"],[20,\"a2\"],[16,\"c3a215aa\"],[21,\"01e3\"],[15,\"\"],[19,\"e833c419\"],[23,\"f9\"],[2,\"f0925c\"],[5,\"f982\"],[18,\"\"],[23,\"\"]]}\n",
+      "expected": {
+        "operations": [
+          [
+            "erase",
+            0
+          ],
+          [
+            "program",
+            0,
+            "1032f092"
+          ],
+          [
+            "program",
+            4,
+            "5cf98238"
+          ],
+          [
+            "erase",
+            16
+          ],
+          [
+            "program",
+            16,
+            "c3a215e8"
+          ],
+          [
+            "program",
+            20,
+            "33c419f9"
+          ]
+        ],
+        "image": "1032f0925cf982382fefaa1038d94bb7c3a215e833c419f9"
+      }
+    },
+    {
+      "label": "varied-13",
+      "stdin": "{\"sector_bytes\":8,\"page_bytes\":4,\"image\":\"c349a3d007ec2deaf7ee97d1a3754014d635af0e1f9e4c39\",\"writes\":[[15,\"b8\"],[8,\"b2d4062121fad1\"],[14,\"c0f8\"],[23,\"\"],[8,\"97a68cd3\"],[7,\"3f9708f0df452f\"],[0,\"\"],[22,\"\"],[2,\"dbc4be569e67\"],[0,\"aea066\"],[9,\"f95241ac4e\"],[14,\"02b356\"],[16,\"\"]]}\n",
+      "expected": {
+        "operations": [
+          [
+            "erase",
+            0
+          ],
+          [
+            "program",
+            0,
+            "aea066c4"
+          ],
+          [
+            "program",
+            4,
+            "be569e67"
+          ],
+          [
+            "erase",
+            8
+          ],
+          [
+            "program",
+            8,
+            "97f95241"
+          ],
+          [
+            "program",
+            12,
+            "ac4e02b3"
+          ],
+          [
+            "program",
+            16,
+            "56"
+          ]
+        ],
+        "image": "aea066c4be569e6797f95241ac4e02b35635af0e1f9e4c39"
+      }
+    },
+    {
+      "label": "varied-14",
+      "stdin": "{\"sector_bytes\":8,\"page_bytes\":4,\"image\":\"d8ecef703f90974a27e0167cd50d03c04f702333a65cffa2\",\"writes\":[[5,\"d1f07effde\"],[0,\"\"],[6,\"bb\"],[6,\"e7fb72\"],[20,\"\"],[8,\"c804e505e7757d\"],[9,\"eb\"],[13,\"\"],[5,\"11e132d862\"],[18,\"96f098d195\"],[19,\"d0\"],[19,\"\"],[9,\"a8867163b7dc86\"],[9,\"3e9f48\"]]}\n",
+      "expected": {
+        "operations": [
+          [
+            "erase",
+            0
+          ],
+          [
+            "program",
+            0,
+            "d8ecef70"
+          ],
+          [
+            "program",
+            4,
+            "3f11e132"
+          ],
+          [
+            "erase",
+            8
+          ],
+          [
+            "program",
+            8,
+            "d83e9f48"
+          ],
+          [
+            "program",
+            12,
+            "63b7dc86"
+          ],
+          [
+            "erase",
+            16
+          ],
+          [
+            "program",
+            16,
+            "4f7096d0"
+          ],
+          [
+            "program",
+            20,
+            "98d195a2"
+          ]
+        ],
+        "image": "d8ecef703f11e132d83e9f4863b7dc864f7096d098d195a2"
+      }
+    },
+    {
+      "label": "varied-15",
+      "stdin": "{\"sector_bytes\":8,\"page_bytes\":4,\"image\":\"f8fe8b88ed8378964eae11c19f035ca62901d4ae084cf2c4\",\"writes\":[[2,\"45ddff\"],[7,\"\"],[16,\"dcd2cab043\"],[12,\"5e\"],[23,\"8d\"],[4,\"22\"],[7,\"a0b57b0ffceb\"],[4,\"85e4807d36f6fe\"],[17,\"4512ef94c0927d\"],[9,\"\"],[2,\"88a2bfb18555\"],[5,\"c2017e634539d0\"],[9,\"214904dba2\"],[12,\"649d6522\"],[19,\"b210702f\"]]}\n",
+      "expected": {
+        "operations": [
+          [
+            "erase",
+            0
+          ],
+          [
+            "program",
+            0,
+            "f8fe88a2"
+          ],
+          [
+            "program",
+            4,
+            "bfc2017e"
+          ],
+          [
+            "erase",
+            8
+          ],
+          [
+            "program",
+            8,
+            "63214904"
+          ],
+          [
+            "program",
+            12,
+            "649d6522"
+          ],
+          [
+            "erase",
+            16
+          ],
+          [
+            "program",
+            16,
+            "dc4512b2"
+          ],
+          [
+            "program",
+            20,
+            "10702f7d"
+          ]
+        ],
+        "image": "f8fe88a2bfc2017e63214904649d6522dc4512b210702f7d"
+      }
+    },
+    {
+      "label": "varied-16",
+      "stdin": "{\"sector_bytes\":8,\"page_bytes\":4,\"image\":\"aeba8c0c3dc0b5f1f851b8e6eccc37c831beeb9f18c819e0\",\"writes\":[[3,\"45\"],[19,\"9852e1f3\"],[4,\"830e5483\"],[19,\"fc\"],[8,\"97\"],[1,\"c168c9\"],[23,\"2e\"],[6,\"f9bf\"],[15,\"4fc767\"],[0,\"09c4\"],[7,\"\"],[5,\"399991a441\"],[22,\"\"],[17,\"8b\"],[5,\"e3bf9f75f7adbd\"],[11,\"\"]]}\n",
+      "expected": {
+        "operations": [
+          [
+            "erase",
+            0
+          ],
+          [
+            "program",
+            0,
+            "09c468c9"
+          ],
+          [
+            "program",
+            4,
+            "83e3bf9f"
+          ],
+          [
+            "erase",
+            8
+          ],
+          [
+            "program",
+            8,
+            "75f7adbd"
+          ],
+          [
+            "program",
+            12,
+            "eccc374f"
+          ],
+          [
+            "erase",
+            16
+          ],
+          [
+            "program",
+            16,
+            "c78bebfc"
+          ],
+          [
+            "program",
+            20,
+            "52e1f32e"
+          ]
+        ],
+        "image": "09c468c983e3bf9f75f7adbdeccc374fc78bebfc52e1f32e"
+      }
+    },
+    {
+      "label": "varied-17",
+      "stdin": "{\"sector_bytes\":8,\"page_bytes\":4,\"image\":\"9900e11fbfcc2dbdf2a3df3cd9c9aedff9dd5754bf4b9a2f\",\"writes\":[[13,\"f336a1c77bf8a5\"],[15,\"3ef7386af6\"],[23,\"\"],[13,\"9eb139ac\"],[6,\"21\"],[15,\"\"],[15,\"6c50a4\"],[14,\"7698d5\"],[1,\"41d5\"],[1,\"05\"],[9,\"21feb50636abd7\"],[15,\"09d5\"],[16,\"f3cade\"],[15,\"5e73356a86fe\"],[9,\"7fb0af\"],[13,\"3dae\"],[16,\"\"]]}\n",
+      "expected": {
+        "operations": [
+          [
+            "erase",
+            0
+          ],
+          [
+            "program",
+            0,
+            "9905d51f"
+          ],
+          [
+            "program",
+            4,
+            "bfcc21bd"
+          ],
+          [
+            "erase",
+            8
+          ],
+          [
+            "program",
+            8,
+            "f27fb0af"
+          ],
+          [
+            "program",
+            12,
+            "063dae5e"
+          ],
+          [
+            "erase",
+            16
+          ],
+          [
+            "program",
+            16,
+            "73356a86"
+          ],
+          [
+            "program",
+            20,
+            "fe4b9a2f"
+          ]
+        ],
+        "image": "9905d51fbfcc21bdf27fb0af063dae5e73356a86fe4b9a2f"
+      }
+    },
+    {
+      "label": "varied-18",
+      "stdin": "{\"sector_bytes\":8,\"page_bytes\":4,\"image\":\"accc20f7c857b44ad08c8e162e99c9f18f306dc7cdb46ff8\",\"writes\":[[18,\"1487e56d\"],[1,\"4f\"],[4,\"ade8504295eee4\"],[2,\"f8f207466c\"],[16,\"99e3d92f6a\"],[20,\"3a\"],[1,\"ed05b0bb17ec69\"],[17,\"\"],[5,\"c6d3\"],[5,\"10f6d83072\"],[22,\"\"],[17,\"4fce653769a3\"],[19,\"4b627d78\"],[10,\"54c994d47a18\"],[10,\"b45046\"],[21,\"4a9fd8\"],[10,\"6ce77780c103\"],[3,\"c3d28a38acb3\"]]}\n",
+      "expected": {
+        "operations": [
+          [
+            "erase",
+            0
+          ],
+          [
+            "program",
+            0,
+            "aced05c3"
+          ],
+          [
+            "program",
+            4,
+            "d28a38ac"
+          ],
+          [
+            "erase",
+            8
+          ],
+          [
+            "program",
+            8,
+            "b3726ce7"
+          ],
+          [
+            "program",
+            12,
+            "7780c103"
+          ],
+          [
+            "erase",
+            16
+          ],
+          [
+            "program",
+            16,
+            "994fce4b"
+          ],
+          [
+            "program",
+            20,
+            "624a9fd8"
+          ]
+        ],
+        "image": "aced05c3d28a38acb3726ce77780c103994fce4b624a9fd8"
+      }
+    },
+    {
+      "label": "varied-19",
+      "stdin": "{\"sector_bytes\":8,\"page_bytes\":4,\"image\":\"812dfbc4c0ca37a7c0d3fbfa7d26f9ae5a1f51d6fc8d99b8\",\"writes\":[[5,\"b92201961545\"],[9,\"2a164dbf0a5caa\"],[16,\"347dfd91\"],[18,\"fd4f\"],[15,\"ee7a\"],[2,\"5fbe02a3\"],[0,\"4e3e6c\"],[21,\"c5\"],[12,\"02cee9998a3d\"],[20,\"\"],[3,\"1d40c3\"],[2,\"4d36ef10\"],[5,\"adda\"],[6,\"07b62817cd5417\"],[23,\"4f\"],[0,\"98\"],[18,\"eeddae9c\"],[7,\"e1433b\"],[1,\"2f8f3f1f\"]]}\n",
+      "expected": {
+        "operations": [
+          [
+            "erase",
+            0
+          ],
+          [
+            "program",
+            0,
+            "982f8f3f"
+          ],
+          [
+            "program",
+            4,
+            "1fad07e1"
+          ],
+          [
+            "erase",
+            8
+          ],
+          [
+            "program",
+            8,
+            "433bcd54"
+          ],
+          [
+            "program",
+            12,
+            "17cee999"
+          ],
+          [
+            "erase",
+            16
+          ],
+          [
+            "program",
+            16,
+            "8a3deedd"
+          ],
+          [
+            "program",
+            20,
+            "ae9c994f"
+          ]
+        ],
+        "image": "982f8f3f1fad07e1433bcd5417cee9998a3deeddae9c994f"
+      }
+    }
+  ]
+}

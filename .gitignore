@@ -1,0 +1,12 @@
+jobs/
+__pycache__/
+.venv*/
+.board.env
+.DS_Store
+.ruff_cache/
+tasks/fir_events/environment/smoke
+
+# Harbor overrides generated for a single host (absolute paths, local DNS).
+.harbor-dns.yaml
+.harbor-hosts.yaml
+.harbor-sidecar/

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122b2a">
+  <title>EmbeddedGym · Harbor 评测</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/" aria-label="EmbeddedGym 首页"><img src="/favicon.svg" width="26" height="26" alt="">Embedded<span>Gym</span></a>
+    <nav class="top-nav" aria-label="主导航">
+      <a href="/">运行记录</a>
+      <a href="/tasks">任务清单</a>
+      <a href="/leaderboard">模型排行</a>
+    </nav>
+    <button id="rail-toggle" type="button" aria-controls="rail" aria-expanded="true">运行目录</button>
+  </header>
+  <div id="shell" class="shell">
+    <aside id="rail" class="rail">
+      <div class="rail-head"><h2 id="rail-title"></h2><button id="refresh" type="button">刷新</button></div>
+      <div id="rail-controls"></div>
+      <p id="run-action-notice" class="rail-notice" role="status"></p>
+      <nav id="directory" aria-labelledby="rail-title"></nav>
+    </aside>
+    <main id="main">
+      <p id="notice" class="notice" role="status">正在读取 Harbor 数据…</p>
+      <div id="content"></div>
+    </main>
+  </div>
+  <dialog id="delete-trial" aria-label="删除试验" aria-describedby="delete-trial-description">
+    <form method="dialog">
+      <h2>删除试验</h2>
+      <p id="delete-trial-description"></p>
+      <div class="dialog-actions">
+        <button value="cancel" autofocus>取消</button>
+        <button value="delete" class="danger-button">移入回收目录</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
