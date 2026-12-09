@@ -1,11 +1,11 @@
 const $ = (id) => document.getElementById(id);
-const statuses = { running: "运行中", finished: "已完成", timeout: "超时", error: "异常" };
-const tabNames = { execution: "执行记录", results: "验收结果", diff: "提交差异" };
+const statuses = { running: "Running", finished: "Finished", timeout: "Timeout", error: "Error" };
+const tabNames = { execution: "Execution", results: "Results", diff: "Diff" };
 const phases = {
-  environment_setup: "环境构建", agent_setup: "Agent 安装",
-  agent_execution: "Agent 执行", verifier: "裁判验证",
+  environment_setup: "Environment setup", agent_setup: "Agent setup",
+  agent_execution: "Agent execution", verifier: "Verifier",
 };
-const sections = { overview: "任务概览", environment: "环境与依赖", verification: "验收与评分", instruction: "题目说明" };
+const sections = { overview: "Overview", environment: "Environment", verification: "Verification", instruction: "Instruction" };
 const route = location.pathname.replace(/\/$/, "") || "/";
 const state = { page: 1, q: "", status: "", agent: "", selected: null, tab: "execution", collapsed: new Map() };
 const inflight = new Map();
@@ -47,15 +47,15 @@ function badge(status) {
 }
 
 function number(value, digits = 3) {
-  return Number.isFinite(value) ? value.toLocaleString("zh-CN", { maximumFractionDigits: digits }) : "—";
+  return Number.isFinite(value) ? value.toLocaleString("en-US", { maximumFractionDigits: digits }) : "—";
 }
 
 function duration(seconds) {
   if (!Number.isFinite(seconds) || seconds < 0) return "—";
-  if (seconds < 60) return `${seconds.toFixed(1)} 秒`;
+  if (seconds < 60) return `${seconds.toFixed(1)}s`;
   const minutes = Math.floor(seconds / 60);
   const remainder = Math.floor(seconds % 60);
-  return remainder ? `${minutes} 分 ${remainder} 秒` : `${minutes} 分钟`;
+  return remainder ? `${minutes}m ${remainder}s` : `${minutes}m`;
 }
 
 function elapsed(start, end) {
@@ -63,7 +63,7 @@ function elapsed(start, end) {
 }
 
 function date(value) {
-  return Number.isFinite(Date.parse(value)) ? new Date(value).toLocaleString("zh-CN", { hour12: false }) : "—";
+  return Number.isFinite(Date.parse(value)) ? new Date(value).toLocaleString("en-US", { hour12: false }) : "—";
 }
 
 function metric(rewards = {}) {
@@ -87,7 +87,7 @@ async function request(key, url) {
   try {
     const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(7000)]);
     const response = await fetch(url, { signal });
-    if (!response.ok) throw new Error(response.status === 404 ? "找不到对应记录。" : `读取失败（HTTP ${response.status}）。`);
+    if (!response.ok) throw new Error(response.status === 404 ? "Record not found." : `Request failed (HTTP ${response.status}).`);
     return await response.json();
   } catch (error) {
     if (error.name !== "AbortError") throw error;
@@ -200,8 +200,8 @@ function detailsGroup(title, count, key, open) {
 function pagination(data, navigate) {
   const footer = el("div", undefined, "pagination");
   if (data.pages > 1) {
-    const prev = button("上一页", () => navigate(data.page - 1));
-    const next = button("下一页", () => navigate(data.page + 1));
+    const prev = button("Previous", () => navigate(data.page - 1));
+    const next = button("Next", () => navigate(data.page + 1));
     prev.disabled = data.page === 1;
     next.disabled = data.page === data.pages;
     footer.append(prev, el("span", `${data.page} / ${data.pages}`), next);
@@ -237,10 +237,10 @@ function renderRunLeaf(row, label) {
     }
     closeMobileRail();
   });
-  const remove = button("删除", () => openDeleteTrial(row), "remove-trial");
-  remove.setAttribute("aria-label", `删除试验 ${row.id}`);
+  const remove = button("Delete", () => openDeleteTrial(row), "remove-trial");
+  remove.setAttribute("aria-label", `Delete trial ${row.id}`);
   remove.disabled = !row.finished_at || state.deletingTrial;
-  if (!row.finished_at) remove.title = "试验结束后可删除";
+  if (!row.finished_at) remove.title = "Available once the trial finishes";
   return append(el("div", undefined, "run-entry"), item, remove);
 }
 
@@ -249,7 +249,7 @@ function openDeleteTrial(row) {
   state.pendingDeletion = row;
   const dialog = $("delete-trial");
   dialog.returnValue = "";
-  $("delete-trial-description").textContent = `将 ${row.job} / ${row.id} 移入回收目录？`;
+  $("delete-trial-description").textContent = `Move ${row.job} / ${row.id} to the trash directory?`;
   dialog.showModal();
 }
 
@@ -259,11 +259,11 @@ $("delete-trial").addEventListener("close", async () => {
   if ($("delete-trial").returnValue !== "delete" || !row || state.deletingTrial) return;
   state.deletingTrial = true;
   const notice = $("run-action-notice");
-  notice.textContent = "正在移动试验…";
+  notice.textContent = "Moving trial…";
   try {
     const path = `/api/jobs/${encodeURIComponent(row.job)}/trials/${encodeURIComponent(row.id)}`;
     const response = await fetch(path, { method: "DELETE", headers: { "X-EmbeddedGym-Action": "delete-trial" } });
-    if (!response.ok) throw new Error(response.status === 409 ? "试验仍在运行，结束后可删除。" : `删除失败（HTTP ${response.status}）。`);
+    if (!response.ok) throw new Error(response.status === 409 ? "The trial is still running; it can be deleted once it finishes." : `Delete failed (HTTP ${response.status}).`);
     const { trash } = await response.json();
     if (currentRun(row)) {
       inflight.get("trial")?.abort();
@@ -274,7 +274,7 @@ $("delete-trial").addEventListener("close", async () => {
       const task = new URLSearchParams(location.search).get("task");
       history.replaceState(null, "", task ? `/?${query({ task })}` : "/");
     }
-    notice.textContent = `已移至结果目录的 ${trash}`;
+    notice.textContent = `Moved to ${trash} in the results directory`;
     await loadRuns();
   } catch (error) {
     notice.textContent = error.message;
@@ -289,15 +289,15 @@ function renderRunDirectory(data) {
   const directory = $("directory");
   directory.replaceChildren();
   for (const [task, taskRows] of groupBy(data.items, (row) => row.task)) {
-    const tree = detailsGroup(task, `${taskRows.length} 条`, task, true);
-    for (const [agent, agentRows] of groupBy(taskRows, (row) => row.agent || "未知 Agent")) {
-      const branch = detailsGroup(agent, `${agentRows.length} 条`, `${task}/${agent}`, true);
+    const tree = detailsGroup(task, `${taskRows.length} runs`, task, true);
+    for (const [agent, agentRows] of groupBy(taskRows, (row) => row.agent || "Unknown agent")) {
+      const branch = detailsGroup(agent, `${agentRows.length} runs`, `${task}/${agent}`, true);
       for (const [model, modelRows] of groupBy(agentRows, (row) => row.model || "")) {
-        const group = model ? detailsGroup(model, `${modelRows.length} 条`, `${task}/${agent}/${model}`, modelRows.some(currentRun)) : branch;
+        const group = model ? detailsGroup(model, `${modelRows.length} runs`, `${task}/${agent}/${model}`, modelRows.some(currentRun)) : branch;
         for (const [job, jobRows] of groupBy(modelRows, (row) => row.job)) {
           if (jobRows.length === 1) group.append(renderRunLeaf(jobRows[0], job));
           else {
-            const batch = detailsGroup(job, `${jobRows.length} 条`, `${task}/${agent}/${model}/${job}`, jobRows.some(currentRun));
+            const batch = detailsGroup(job, `${jobRows.length} runs`, `${task}/${agent}/${model}/${job}`, jobRows.some(currentRun));
             for (const row of jobRows) batch.append(renderRunLeaf(row, row.id));
             group.append(batch);
           }
@@ -308,7 +308,7 @@ function renderRunDirectory(data) {
     }
     directory.append(tree);
   }
-  if (!data.items.length) directory.append(empty("暂无符合条件的运行。"));
+  if (!data.items.length) directory.append(empty("No runs match the current filter."));
   directory.append(pagination(data, (next) => { state.page = next; loadRuns(false); }));
 }
 
@@ -321,17 +321,17 @@ function initRuns() {
   state.renderedPath = null;
   const counter = el("p", "", "rail-counter");
   counter.id = "run-count";
-  const search = searchBox("搜索运行", "搜索任务、运行或模型", (value) => {
+  const search = searchBox("Search runs", "Search tasks, runs, or models", (value) => {
     state.q = value;
     state.page = 1;
     loadRuns(false);
   });
-  const status = selectBox("筛选状态", [["", "全部状态"], ...Object.entries(statuses)], (value) => {
+  const status = selectBox("Filter status", [["", "All statuses"], ...Object.entries(statuses)], (value) => {
     state.status = value;
     state.page = 1;
     loadRuns(false);
   });
-  const agent = selectBox("筛选 Agent", [["", "全部 Agent"]], (value) => {
+  const agent = selectBox("Filter agent", [["", "All agents"]], (value) => {
     state.agent = value;
     state.page = 1;
     loadRuns(false);
@@ -346,10 +346,10 @@ async function loadRuns(showDetail = true) {
     const task = new URLSearchParams(location.search).get("task") || "";
     const data = await request("runs", `/api/runs?${query({ page: state.page, q: state.q, status: state.status, agent: state.agent, task })}`);
     if (!data) return;
-    $("run-count").textContent = `${number(data.total)} 条运行 · Harbor`;
+    $("run-count").textContent = `${number(data.total)} runs · Harbor`;
     const agentVersion = JSON.stringify(data.agents);
     if (state.agentVersion !== agentVersion) {
-      fillSelect($("run-agent"), [["", "全部 Agent"], ...data.agents.map((agent) => [agent, agent])], state.agent);
+      fillSelect($("run-agent"), [["", "All agents"], ...data.agents.map((agent) => [agent, agent])], state.agent);
       state.agentVersion = agentVersion;
     }
     if (!state.selected?.id) {
@@ -365,7 +365,7 @@ async function loadRuns(showDetail = true) {
       state.directoryVersion = directoryVersion;
     }
     if (!state.selected) {
-      setNotice("暂无 Harbor 运行记录。");
+      setNotice("No Harbor runs yet.");
       $("content").replaceChildren();
     } else if (showDetail || !$("run-tabs")) {
       if (!inflight.has("trial") || state.renderedPath !== runPath()) await loadTrial();
@@ -406,15 +406,15 @@ function renderTrial(trial, previous) {
     el("p", [trial.agent, trial.model, date(trial.started_at)].filter(Boolean).join(" · "), "muted"));
   const reports = trial.fir_metrics?.workloads || [];
   const stats = [
-    card("运行耗时", elapsed(trial.started_at, trial.finished_at), "从启动到结束"),
-    card("正确性样本", number(trial.fir_metrics?.correctness?.samples), "跨帧校验"),
-    card("最低加速比", reports.length ? multiplier(Math.min(...reports.map((row) => row.speedup))) : "—", "相对基线指令数"),
-    card("Harbor 奖励", metric(trial.rewards)),
+    card("Elapsed", elapsed(trial.started_at, trial.finished_at), "From start to finish"),
+    card("Correctness samples", number(trial.fir_metrics?.correctness?.samples), "Cross-frame check"),
+    card("Minimum speedup", reports.length ? multiplier(Math.min(...reports.map((row) => row.speedup))) : "—", "Relative to baseline instructions"),
+    card("Harbor reward", metric(trial.rewards)),
   ];
   if (!trial.fir_metrics) {
     stats.splice(1, 2,
-      card("Agent 执行", elapsed(trial.phases.agent_execution?.started_at, trial.phases.agent_execution?.finished_at)),
-      card("裁判验证", elapsed(trial.phases.verifier?.started_at, trial.phases.verifier?.finished_at)));
+      card("Agent execution", elapsed(trial.phases.agent_execution?.started_at, trial.phases.agent_execution?.finished_at)),
+      card("Verifier", elapsed(trial.phases.verifier?.started_at, trial.phases.verifier?.finished_at)));
   }
   const cards = append(el("div", undefined, "stats"), ...stats);
   if (previous) {
@@ -428,7 +428,7 @@ function renderTrial(trial, previous) {
   const tabs = el("div", undefined, "tabs");
   tabs.id = "run-tabs";
   tabs.setAttribute("role", "tablist");
-  tabs.setAttribute("aria-label", "试验详情");
+  tabs.setAttribute("aria-label", "Trial details");
   tabs.addEventListener("keydown", (event) => {
     const values = Object.keys(tabNames);
     const pos = values.indexOf(state.tab);
@@ -466,21 +466,21 @@ function logEntry(label, url, open = false) {
     if (!entry.open || loading) return;
     let pre = entry.querySelector("pre");
     if (!pre) {
-      pre = el("pre", "正在读取日志…");
+      pre = el("pre", "Reading log…");
       entry.append(pre);
     }
     loading = true;
     try {
       const response = await fetch(url, { signal: AbortSignal.timeout(5000) });
-      if (!response.ok) throw new Error(`日志读取失败（HTTP ${response.status}）。`);
-      const latest = await response.text() || "日志为空。";
+      if (!response.ok) throw new Error(`Failed to read log (HTTP ${response.status}).`);
+      const latest = await response.text() || "Log is empty.";
       if (latest !== pre.textContent) {
         const atEnd = pre.scrollHeight - pre.scrollTop - pre.clientHeight < 4;
         pre.textContent = latest;
         if (atEnd) pre.scrollTop = pre.scrollHeight;
       }
     } catch (error) {
-      if (pre.textContent === "正在读取日志…") pre.textContent = error.message;
+      if (pre.textContent === "Reading log…") pre.textContent = error.message;
     } finally {
       loading = false;
     }
@@ -503,33 +503,33 @@ function trajectory() {
   let page = 1;
   let selectedStep;
   let version;
-  const labels = { system: "系统", user: "任务指令", agent: "Agent" };
-  const title = (step) => `#${step.id} · ${labels[step.source] || step.source || "步骤"}`;
-  const search = searchBox("搜索轨迹步骤", "搜索消息、工具或步骤编号", (text) => { filter = text; page = 1; load(); });
-  const list = panel("优化轨迹", append(el("div", undefined, "step-filters"), search, count), steps, pages);
-  const body = append(el("div", undefined, "execution-grid trajectory"), list, panel("步骤详情", detail));
+  const labels = { system: "System", user: "Task instruction", agent: "Agent" };
+  const title = (step) => `#${step.id} · ${labels[step.source] || step.source || "Step"}`;
+  const search = searchBox("Search trajectory steps", "Search messages, tools, or step numbers", (text) => { filter = text; page = 1; load(); });
+  const list = panel("Trajectory", append(el("div", undefined, "step-filters"), search, count), steps, pages);
+  const body = append(el("div", undefined, "execution-grid trajectory"), list, panel("Step details", detail));
 
   function render(data, index) {
     const chosen = data.items[index];
     selectedStep = chosen?.id;
-    count.textContent = `${number(data.total)} 步`;
+    count.textContent = `${number(data.total)} steps`;
     for (const [i, item] of [...steps.children].entries()) {
       if (index === i) item.setAttribute("aria-current", "step");
       else item.removeAttribute("aria-current");
     }
     if (!chosen) {
-      detail.replaceChildren(empty(filter ? "没有符合条件的步骤。" : "暂无可读的轨迹步骤。"));
+      detail.replaceChildren(empty(filter ? "No steps match the current filter." : "No readable trajectory steps yet."));
       return;
     }
-    const prev = button("上一步", () => index > 0 ? render(data, index - 1) : go(data.page - 1, true));
-    const next = button("下一步", () => index + 1 < data.items.length ? render(data, index + 1) : go(data.page + 1));
+    const prev = button("Previous step", () => index > 0 ? render(data, index - 1) : go(data.page - 1, true));
+    const next = button("Next step", () => index + 1 < data.items.length ? render(data, index + 1) : go(data.page + 1));
     prev.disabled = index === 0 && data.page === 1;
     next.disabled = index === data.items.length - 1 && data.page === data.pages;
     const controls = append(el("div", undefined, "step-nav"), prev, next);
     detail.replaceChildren(controls, el("h3", title(chosen)), el("p", date(chosen.timestamp), "muted"));
     if (chosen.message) detail.append(el("pre", chosen.message));
     for (const tool of chosen.tools) detail.append(el("h3", tool.name), el("pre", tool.arguments));
-    if (chosen.outputs.length) detail.append(el("h3", "工具输出"), ...chosen.outputs.map((text) => el("pre", text)));
+    if (chosen.outputs.length) detail.append(el("h3", "Tool output"), ...chosen.outputs.map((text) => el("pre", text)));
   }
 
   function go(next, last = false) {
@@ -569,7 +569,7 @@ function executionTiming(trial) {
     const value = trial.phases[key] || {};
     timing.append(append(el("div"), el("dt", label), el("dd", elapsed(value.started_at, value.finished_at))));
   }
-  for (const [key, label] of Object.entries({ n_input_tokens: "输入 tokens", n_output_tokens: "输出 tokens", cost_usd: "费用（USD）" })) {
+  for (const [key, label] of Object.entries({ n_input_tokens: "Input tokens", n_output_tokens: "Output tokens", cost_usd: "Cost (USD)" })) {
     if (trial.usage[key] !== undefined) timing.append(append(el("div"), el("dt", label), el("dd", number(trial.usage[key]))));
   }
   return timing;
@@ -596,11 +596,11 @@ function updateExecution(trial, previous) {
 }
 
 function execution(trial) {
-  const batchLog = logEntry("批次日志", `/api/jobs/${encodeURIComponent(state.selected.job)}/log`, !trial.logs.length);
-  const logPanel = panel("运行日志", batchLog);
+  const batchLog = logEntry("Batch log", `/api/jobs/${encodeURIComponent(state.selected.job)}/log`, !trial.logs.length);
+  const logPanel = panel("Run logs", batchLog);
   logPanel.classList.add("log-panel");
   return append(el("div", undefined, "stack"), append(el("div", undefined, "execution-grid"),
-    panel("执行阶段", executionTiming(trial)), logPanel));
+    panel("Execution phases", executionTiming(trial)), logPanel));
 }
 
 function refreshRunPanel() {
@@ -615,21 +615,21 @@ function results(trial) {
   const rows = Object.entries(trial.rewards);
   const content = el("div", undefined, "stack");
   const error = [trial.error.exception_type, trial.error.exception_message].filter(Boolean).join(" · ");
-  if (rows.length) content.append(panel("Harbor 奖励", table(["指标", "奖励"], rows.map(([key, value]) => [key, number(value)]), [1])));
+  if (rows.length) content.append(panel("Harbor rewards", table(["Metric", "Reward"], rows.map(([key, value]) => [key, number(value)]), [1])));
   if (metrics) {
-    const description = metrics.correctness ? `跨帧校验通过 · ${number(metrics.correctness.frames)} 帧 · ${number(metrics.correctness.samples)} 样本` : "跨帧校验未完成。";
-    const check = panel("正确性与性能", el("p", description, "panel-copy"));
+    const description = metrics.correctness ? `Cross-frame check passed · ${number(metrics.correctness.frames)} frames · ${number(metrics.correctness.samples)} samples` : "Cross-frame check incomplete.";
+    const check = panel("Correctness and performance", el("p", description, "panel-copy"));
     if (metrics.workloads?.length) {
-      check.append(table(["负载", "验证样本", "基线指令", "提交指令", "加速比", "验收"], metrics.workloads.map((row) => [
+      check.append(table(["Workload", "Verified samples", "Baseline instructions", "Candidate instructions", "Speedup", "Status"], metrics.workloads.map((row) => [
         row.profile, number(row.samples), number(row.baseline_instructions), number(row.candidate_instructions),
-        multiplier(row.speedup), el("span", row.speedup >= metrics.minimum_speedup ? "通过" : "未达标", row.speedup >= metrics.minimum_speedup ? "pass-text" : "error-text"),
-      ]), [1, 2, 3, 4, 5]), el("p", `每组通过门槛 ${multiplier(metrics.minimum_speedup)}`, "panel-copy muted"));
+        multiplier(row.speedup), el("span", row.speedup >= metrics.minimum_speedup ? "Pass" : "Below target", row.speedup >= metrics.minimum_speedup ? "pass-text" : "error-text"),
+      ]), [1, 2, 3, 4, 5]), el("p", `Pass threshold per workload ${multiplier(metrics.minimum_speedup)}`, "panel-copy muted"));
     }
     if (metrics.error) check.append(el("p", metrics.error, "panel-copy error-text"));
     content.append(check);
   }
-  if (error) content.append(panel("运行异常", el("p", error, "panel-copy error-text")));
-  if (!content.childElementCount) content.append(empty("该试验暂无验收结果。"));
+  if (error) content.append(panel("Run error", el("p", error, "panel-copy error-text")));
+  if (!content.childElementCount) content.append(empty("No verification results for this trial yet."));
   return content;
 }
 
@@ -638,19 +638,19 @@ async function loadDiff(target) {
     const data = await request("diff", `${runPath()}/diff`);
     if (!data || !target.isConnected || state.tab !== "diff") return;
     if (!data.length) {
-      target.replaceChildren(panel("当前任务基线与提交文件", empty("没有可与当前任务基线比较的文本产物。")));
+      target.replaceChildren(panel("Task baseline vs. submitted files", empty("No text artifacts can be compared with the task baseline.")));
       return;
     }
     target.replaceChildren(...data.map((file) => {
       const box = panel(file.name);
-      if (!file.lines.length) return append(box, empty("提交与当前任务基线一致。"));
+      if (!file.lines.length) return append(box, empty("The submission matches the current task baseline."));
       const patch = el("pre", undefined, "diff");
       for (const line of file.lines) {
         const style = line.startsWith("+") ? "added" : line.startsWith("-") ? "removed" : line.startsWith("@@") ? "hunk" : "";
         patch.append(el("span", line + "\n", style));
       }
       box.append(patch);
-      if (file.truncated) box.append(el("p", "差异较长，仅展示前 1,200 行。", "panel-copy muted"));
+      if (file.truncated) box.append(el("p", "Diff is long; only the first 1,200 lines are shown.", "panel-copy muted"));
       return box;
     }));
   } catch (error) {
@@ -673,7 +673,7 @@ function renderTab() {
   }
   else if (state.tab === "results") target.replaceChildren(results(trial));
   else {
-    const diff = append(el("div", undefined, "stack"), empty("正在读取提交差异…"));
+    const diff = append(el("div", undefined, "stack"), empty("Reading submission diff…"));
     target.replaceChildren(diff);
     loadDiff(diff);
   }
@@ -688,12 +688,12 @@ function renderTaskDirectory(tasks) {
   const active = hash.get("task");
   const project = hash.get("project");
   const directory = $("directory");
-  const all = markCurrent(link("全部任务", "/tasks", "directory-link"), !active && !project);
+  const all = markCurrent(link("All tasks", "/tasks", "directory-link"), !active && !project);
   all.append(el("small", number(tasks.length)));
   directory.replaceChildren(all);
   for (const [name, rows] of groupBy(tasks, (task) => task.project)) {
     const branch = detailsGroup(name, number(rows.length), name, true);
-    const projectLink = link("项目任务清单", `/tasks#${query({ project: name })}`, "task-branch");
+    const projectLink = link("Project tasks", `/tasks#${query({ project: name })}`, "task-branch");
     branch.append(markCurrent(projectLink, !active && project === name));
     for (const task of rows) {
       const item = link(task.title, taskURL(task.id), "task-branch");
@@ -703,7 +703,7 @@ function renderTaskDirectory(tasks) {
     directory.append(branch);
   }
   if (active && tasks.some((task) => task.id === active)) {
-    const toc = append(el("div", undefined, "toc"), el("h3", "本页目录"));
+    const toc = append(el("div", undefined, "toc"), el("h3", "On this page"));
     for (const [key, name] of Object.entries(sections)) {
       toc.append(markCurrent(link(name, taskURL(active, key), "directory-link"), key === (hash.get("section") || "overview")));
     }
@@ -713,25 +713,25 @@ function renderTaskDirectory(tasks) {
 
 function taskList(tasks, project) {
   const listed = project ? tasks.filter((task) => task.project === project) : tasks;
-  const onlyProject = project ? `${project} 项目任务` : "Harbor 任务清单";
-  const heading = pageHeading(onlyProject, `共 ${listed.length} 项任务，覆盖 ${new Set(listed.map((task) => task.project)).size} 个项目。`);
+  const onlyProject = project ? `${project} tasks` : "Harbor task list";
+  const heading = pageHeading(onlyProject, `${listed.length} tasks across ${new Set(listed.map((task) => task.project)).size} projects.`);
   const result = el("div");
   let filter = "";
   let category = "";
   const render = () => {
     const rows = listed.filter((task) => (!category || task.category === category) &&
       [task.title, task.name, task.id, task.description, ...task.tags].join(" ").toLowerCase().includes(filter.toLowerCase()));
-    result.replaceChildren(rows.length ? table(["任务名称 / 标识", "项目", "类别", "难度", "时间预算"], rows.map((task) => [
+    result.replaceChildren(rows.length ? table(["Task name / ID", "Project", "Category", "Difficulty", "Time budget"], rows.map((task) => [
       append(el("div"), link(task.title, taskURL(task.id), "task-name"), el("small", task.name, "mono block muted")),
       task.project, task.category, task.difficulty, duration(task.budget),
-    ])) : empty("没有符合条件的任务。"));
+    ])) : empty("No tasks match the current filter."));
   };
-  const filterInput = searchBox("搜索任务", "任务名称、标识或关键词", (value) => { filter = value; render(); });
+  const filterInput = searchBox("Search tasks", "Task name, ID, or keyword", (value) => { filter = value; render(); });
   const categories = [...new Set(listed.map((task) => task.category).filter(Boolean))].sort();
-  const select = selectBox("任务类别", [["", "全部类别"], ...categories.map((value) => [value, value])],
+  const select = selectBox("Task category", [["", "All categories"], ...categories.map((value) => [value, value])],
     (value) => { category = value; render(); });
   const controls = append(el("div", undefined, "task-filters"),
-    append(el("label", "搜索任务"), filterInput), append(el("label", "任务类别"), select));
+    append(el("label", "Search tasks"), filterInput), append(el("label", "Task category"), select));
   render();
   $("content").replaceChildren(heading, panel("", controls, result));
 }
@@ -776,23 +776,23 @@ function markdown(source) {
 
 function renderTask(task) {
   const basic = panel(sections.overview, el("p", task.description, "panel-copy"),
-    facts([["任务目录", `tasks/${task.id}`], ["类别", task.category], ["难度", task.difficulty], ["任务版本", task.version], ["Harbor 配置格式", task.schema], ["标签", task.tags.join(" · ") || null]]));
+    facts([["Task directory", `tasks/${task.id}`], ["Category", task.category], ["Difficulty", task.difficulty], ["Task version", task.version], ["Harbor config schema", task.schema], ["Tags", task.tags.join(" · ") || null]]));
   const env = task.environment;
   const environment = panel(sections.environment, facts([
-    ["外部硬件", task.hardware], ["Agent 预算", duration(task.budget)], ["构建超时", duration(env.build_timeout_sec)],
-    ["CPU", env.cpus === undefined ? null : `${number(env.cpus)} 核`],
-    ["内存", env.memory_mb === undefined ? null : `${number(env.memory_mb)} MB`],
-    ["存储", env.storage_mb === undefined ? null : `${number(env.storage_mb)} MB`],
+    ["External hardware", task.hardware], ["Agent budget", duration(task.budget)], ["Build timeout", duration(env.build_timeout_sec)],
+    ["CPU", env.cpus === undefined ? null : `${number(env.cpus)} cores`],
+    ["Memory", env.memory_mb === undefined ? null : `${number(env.memory_mb)} MB`],
+    ["Storage", env.storage_mb === undefined ? null : `${number(env.storage_mb)} MB`],
   ]));
   const verification = panel(sections.verification, facts([
-    ["验收环境", task.verifier_mode === "separate" ? "独立容器" : "共享容器"],
-    ["裁判预算", duration(task.verifier_budget)],
-    ["提交文件", task.artifacts.join(" · ") || null],
-  ]), append(el("div", undefined, "panel-copy"), link("查看任务运行", `/?${query({ task: task.name })}`)));
+    ["Verification environment", task.verifier_mode === "separate" ? "Separate container" : "Shared container"],
+    ["Verifier budget", duration(task.verifier_budget)],
+    ["Submitted files", task.artifacts.join(" · ") || null],
+  ]), append(el("div", undefined, "panel-copy"), link("View task runs", `/?${query({ task: task.name })}`)));
   const instruction = panel(sections.instruction, markdown(task.instruction));
   const parts = [basic, environment, verification, instruction];
   Object.keys(sections).forEach((key, i) => { parts[i].id = `task-${key}`; });
-  $("content").replaceChildren(link("← 返回任务清单", "/tasks", "back"),
+  $("content").replaceChildren(link("← Back to task list", "/tasks", "back"),
     pageHeading(task.title, task.name), append(el("div", undefined, "stack"), ...parts));
   const section = taskRoute().get("section");
   if (section && sections[section]) $(`task-${section}`).scrollIntoView({ block: "start" });
@@ -846,11 +846,11 @@ async function loadLeaderboard() {
     const expanded = new Set([...document.querySelectorAll(".model-runs[open]")].map((item) => item.dataset.model));
     $("directory").replaceChildren(...data.groups.map((group) => {
       const item = markCurrent(link(group.task, loadRankingLink(group.task), "ranking-group"), group.task === data.task);
-      return append(item, el("small", `${number(group.runs)} 条运行`));
+      return append(item, el("small", `${number(group.runs)} runs`));
     }));
     const total = data.rankings.reduce((sum, entry) => sum + entry.trials.length, 0);
-    const stats = append(el("div", undefined, "stats three"), card("参评模型", number(data.rankings.length)),
-      card("有效实验", number(total)), card("最高平均奖励", number(data.rankings[0]?.mean)));
+    const stats = append(el("div", undefined, "stats three"), card("Models evaluated", number(data.rankings.length)),
+      card("Valid trials", number(total)), card("Best mean reward", number(data.rankings[0]?.mean)));
     let rank = 0;
     let previousMean;
     const rows = data.rankings.map((row, i) => {
@@ -860,11 +860,11 @@ async function loadLeaderboard() {
       model.open = expanded.has(row.model);
       return [rank, model, number(row.mean), number(row.best), number(row.trials.length)];
     });
-    const ranking = panel("模型成绩",
-      rows.length ? table(["排名", "模型 / 实验明细", "平均奖励", "最高奖励", "样本数"], rows, [2, 3, 4])
-        : empty("此任务暂无带有效奖励的模型试验。"),
-      el("p", "按同一任务的平均有效奖励排序，同分并列。展开模型可查看单次运行。", "panel-copy muted"));
-    $("content").replaceChildren(pageHeading("模型排行", data.task || "暂无任务"), stats, ranking);
+    const ranking = panel("Model results",
+      rows.length ? table(["Rank", "Model / trial details", "Mean reward", "Best reward", "Samples"], rows, [2, 3, 4])
+        : empty("No model trials with valid rewards for this task yet."),
+      el("p", "Sorted by mean valid reward within the same task; ties share a rank. Expand a model to see individual runs.", "panel-copy muted"));
+    $("content").replaceChildren(pageHeading("Leaderboard", data.task || "No task"), stats, ranking);
     setNotice();
   } catch (error) {
     showError(error);
@@ -882,7 +882,7 @@ function closeMobileRail() {
   if (mobile.matches) setRail(false);
 }
 
-const railTitle = route === "/tasks" ? "任务目录" : route === "/leaderboard" ? "实验组" : "运行目录";
+const railTitle = route === "/tasks" ? "Task directory" : route === "/leaderboard" ? "Rank groups" : "Run directory";
 $("rail-title").textContent = railTitle;
 $("rail-toggle").textContent = railTitle;
 $("rail-toggle").addEventListener("click", () => setRail($("rail-toggle").getAttribute("aria-expanded") !== "true"));

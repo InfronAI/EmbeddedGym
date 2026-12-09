@@ -1,24 +1,24 @@
-# EmbeddedGym 发布准备
+# EmbeddedGym Release Preparation
 
-本次发布包含全部 20 个独立 Harbor 任务。两个发布目录的英文 README 面向评测使用者，列出任务内容、时间预算、评分条件、实测校准结果和社区来源。
+This release bundles all 20 standalone Harbor tasks. The English READMEs in both release directories target evaluation users and list task contents, time budgets, scoring conditions, measured calibration results, and community sources.
 
-| 发布目录 | 内容 | 使用方式 |
+| Release directory | Contents | Usage |
 | --- | --- | --- |
-| [Harbor Hub](harbor-hub/README.md) | `dataset.toml`、20 个任务包、发布说明和校准摘要 | 使用 `harbor publish` 发布固定内容哈希的数据集。 |
-| [Hugging Face](hugging-face/README.md) | Dataset Card、20 行 JSONL 索引、`tasks/`、FIR 续跑适配器和校准摘要 | 使用 `hf upload` 上传整个目录。索引可在 Dataset Viewer 浏览，任务可由 Harbor 直接运行。 |
+| [Harbor Hub](harbor-hub/README.md) | `dataset.toml`, 20 task packages, release notes, and calibration summary | Publish a dataset with a pinned content hash using `harbor publish`. |
+| [Hugging Face](hugging-face/README.md) | Dataset Card, a 20-line JSONL index, `tasks/`, the FIR continuation adapter, and calibration summary | Upload the whole directory with `hf upload`. The index can be browsed in the Dataset Viewer, and the tasks can be run directly by Harbor. |
 
-## 发布前确认
+## Pre-release Checklist
 
-- Harbor Hub 的发布目标为 `infronai/embeddedgym-bench`，Hugging Face 的发布目标为 `InfronAI/EmbeddedGym-Bench`。两者均为私有。更换 Harbor 组织时，按下方命令重新生成。
-- 两个发布目录均包含根目录的 MIT `LICENSE`，Harbor 清单将其记录为数据集文件，Hugging Face Dataset Card 的 `license` 字段为 `mit`。更换许可证时需同步更新这两处。
-- 两个目录都包含复现所需的 Oracle 和裁判数据。公开目录会公开这些材料；需要盲评时，应另备未公开的用例。发布目录只从仓库复制指定任务源文件和汇总证据。
+- The Harbor Hub target is `infronai/embeddedgym-bench` and the Hugging Face target is `InfronAI/EmbeddedGym-Bench`; both are private. When switching Harbor organizations, regenerate with the command below.
+- Both release directories include the root MIT `LICENSE`; the Harbor manifest records it as a dataset file, and the Hugging Face Dataset Card sets `license` to `mit`. Update both places when changing the license.
+- Both directories include the Oracle and verifier data needed for reproduction. The public directories expose this material; for blind evaluation, prepare separate undisclosed cases. The release directories copy only the selected task source files and summary evidence from the repository.
 
-## 重新生成
+## Regeneration
 
-在仓库根目录运行，使用有权发布的 Harbor 组织名。命令更新本地发布文件，保留两个 README 和已有的许可证。功能、评分或任务清单变更时，重新运行 Oracle 和 NOP，并同步更新校准摘要和数据集版本。
+Run from the repository root with a Harbor organization that has publish rights. The command refreshes local release files, preserving both READMEs and the existing license. When features, scoring, or the task list change, rerun the Oracle and NOP and update the calibration summary and dataset version accordingly.
 
 ```sh
 uv run --python 3.13 --with 'harbor==0.28.0' python release/prepare.py --harbor-org "$HARBOR_ORG"
 ```
 
-发布入口为 [Harbor Hub](https://hub.harborframework.com/datasets/infronai/embeddedgym-bench) 和 [Hugging Face](https://huggingface.co/datasets/InfronAI/EmbeddedGym-Bench)。
+Release endpoints are [Harbor Hub](https://hub.harborframework.com/datasets/infronai/embeddedgym-bench) and [Hugging Face](https://huggingface.co/datasets/InfronAI/EmbeddedGym-Bench).

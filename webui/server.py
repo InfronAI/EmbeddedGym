@@ -323,7 +323,7 @@ def trajectory_page(folder, query):
         if not isinstance(step, dict):
             continue
         tools = [
-            {"name": call.get("function_name") or "工具",
+            {"name": call.get("function_name") or "Tool",
              "arguments": json.dumps(call.get("arguments"), ensure_ascii=False)[:8000]}
             for call in step.get("tool_calls") or [] if isinstance(call, dict)
         ]
@@ -369,7 +369,7 @@ def submission_diff(folder, task):
             continue
         patch = list(difflib.unified_diff(
             original.splitlines(), submitted.splitlines(),
-            fromfile=f"基线/{name}", tofile=f"提交/{name}", lineterm="",
+            fromfile=f"baseline/{name}", tofile=f"submitted/{name}", lineterm="",
         ))
         diffs.append({"name": name, "lines": patch[:1200], "truncated": len(patch) > 1200})
     return diffs
@@ -383,7 +383,7 @@ def read_log(folder, relative):
         with path.open("rb") as file:
             length = file.seek(0, 2)
             file.seek(max(0, length - MAX_LOG))
-            prefix = "[仅显示日志末尾 64 KiB]\n" if length > MAX_LOG else ""
+            prefix = "[showing the last 64 KiB of the log]\n" if length > MAX_LOG else ""
             return prefix + file.read(MAX_LOG).decode("utf-8", errors="replace")
     except OSError:
         return None
